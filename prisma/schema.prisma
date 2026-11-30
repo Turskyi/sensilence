@@ -1,0 +1,61 @@
+// This is your 【entity-Prisma¦canonical_name=Prisma】 schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Band {
+  SENSE_OF_SILENCE // display: «Відчуття.Тиші»
+  ZIGMUND_AFRAID
+}
+
+enum AlbumCategory {
+  SENSE_OF_SILENCE_LP
+  CRIME
+  ZOMBI
+  BONUS
+  ZIGMUND_AFRAID
+}
+
+model Album {
+  id          String        @id @default(cuid())
+  slug        String        @unique // e.g. "vidchuttya-tyshi-lp", "zombi", "zigmund-afraid"
+  category    AlbumCategory
+  title       String // display title, e.g. «Відчуття.Тиші» LP
+  band        Band          @default(SENSE_OF_SILENCE)
+  coverUrl    String?
+  description String?
+  sortOrder   Int           @default(0)
+
+  songs Song[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("albums")
+}
+
+model Song {
+  id          String  @id @default(cuid())
+  title       String // was songName in Android
+  trackNumber Int     @default(1)
+  coverUrl    String? // was imageResource in Android, per-song cover if different from album
+  audioUrl    String? // was audioLink in Android, streaming URL only, never stored bytes
+  lyrics      String? // add if Android has it, otherwise keep for later
+
+  band Band @default(SENSE_OF_SILENCE)
+
+  albumId String
+  album   Album  @relation(fields: [albumId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([albumId, trackNumber])
+  @@map("table_songs")
+}
