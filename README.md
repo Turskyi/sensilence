@@ -20,6 +20,39 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Karaoke / Instrumental Audio Files
+
+Karaoke and instrumental audio files are stored in the project's static `public/audio/karaoke/` directory so they are served efficiently via CDN with full HTTP Range (audio seeking) support.
+
+### How to Add New Karaoke Files
+
+1. **Add the Audio File**:
+   Copy your `.mp3` karaoke or instrumental track into the `public/audio/karaoke/` directory:
+   ```bash
+   cp /path/to/your-song-instrumental.mp3 public/audio/karaoke/
+   ```
+
+2. **Update the Seed File (`prisma/seed.mjs`)**:
+   Open [`prisma/seed.mjs`](file:///Users/dmytro/development/web/nextjs/sensilence/prisma/seed.mjs) and locate the song entry in the `albums` array. Pass the relative path `/audio/karaoke/your-song-instrumental.mp3` as the 4th element in the song tuple:
+   ```javascript
+   // Format: [title, originalAudioUrl, coverUrl, karaokeAudioUrl]
+   ["Song Title", "https://...", "https://...", "/audio/karaoke/your-song-instrumental.mp3"]
+   ```
+
+3. **Re-seed the Database**:
+   Run the seed script to update database records with the new karaoke URL:
+   ```bash
+   node prisma/seed.mjs
+   ```
+
+4. **Commit & Push**:
+   Commit the new `.mp3` file and updated seed file to Git:
+   ```bash
+   git add public/audio/karaoke/ prisma/seed.mjs
+   git commit -m "Add karaoke version for Song Title"
+   git push
+   ```
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
