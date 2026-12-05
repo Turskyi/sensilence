@@ -9,7 +9,8 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import Image from "next/image";
-import { useRef, useState } from "react";
+import { toast } from "sonner";
+import { useEffect, useRef, useState } from "react";
 
 type SongItemProps = {
   song: Song;
@@ -35,11 +36,21 @@ export default function SongItem({ song }: SongItemProps) {
   const [lyricsFontSize, setLyricsFontSize] = useState(22);
   const [playbackPosition, setPlaybackPosition] = useState(0);
   const [duration, setDuration] = useState(0);
+  const pendingTrackSwitchRef = useRef<{
+    position: number;
+    resumePlayback: boolean;
+  } | null>(null);
 
   const currentAudioUrl =
     activeTrack === "karaoke" && song.karaokeAudioUrl
       ? song.karaokeAudioUrl
       : song.audioUrl;
+
+  useEffect(() => {
+    if (pendingTrackSwitchRef.current) {
+      audioRef.current?.load();
+    }
+  }, [currentAudioUrl]);
 
   const togglePlay = async () => {
     if (!currentAudioUrl) return;
@@ -58,11 +69,19 @@ export default function SongItem({ song }: SongItemProps) {
   const switchTrack = (mode: "original" | "karaoke") => {
     if (mode === activeTrack) return;
     const audio = audioRef.current;
-    if (audio && isPlaying) {
-      audio.pause();
-      setIsPlaying(false);
-    }
-    setPlaybackPosition(0);
+    const pendingSwitch = pendingTrackSwitchRef.current;
+    const position =
+      pendingSwitch?.position ?? audio?.currentTime ?? playbackPosition;
+    const wasPlaying =
+      pendingSwitch?.resumePlayback ?? (audio ? !audio.paused && !audio.ended : isPlaying);
+
+    pendingTrackSwitchRef.current = {
+      position,
+      resumePlayback: wasPlaying || mode === "karaoke",
+    };
+    audio?.pause();
+    setIsPlaying(false);
+    setPlaybackPosition(position);
     setDuration(0);
     setActiveTrack(mode);
   };
@@ -146,8 +165,32 @@ export default function SongItem({ song }: SongItemProps) {
             preload="none"
             onLoadedMetadata={(event) => {
               const audio = event.currentTarget;
-              setDuration(Number.isFinite(audio.duration) ? audio.duration : 0);
-              setPlaybackPosition(audio.currentTime);
+              if (audio !== audioRef.current) return;
+
+              const audioDuration = Number.isFinite(audio.duration) ? audio.duration : 0;
+              setDuration(audioDuration);
+              const pendingSwitch = pendingTrackSwitchRef.current;
+              if (!pendingSwitch) {
+                setPlaybackPosition(audio.currentTime);
+                return;
+              }
+
+              const nextPosition =
+                audioDuration > 0
+                  ? Math.min(pendingSwitch.position, audioDuration)
+                  : pendingSwitch.position;
+              audio.currentTime = nextPosition;
+              setPlaybackPosition(nextPosition);
+              pendingTrackSwitchRef.current = null;
+
+              if (pendingSwitch.resumePlayback) {
+                void audio.play()
+                  .then(() => setIsPlaying(true))
+                  .catch(() => {
+                    setIsPlaying(false);
+                    toast.error("Unable to resume playback after switching tracks.");
+                  });
+              }
             }}
             onDurationChange={(event) => {
               const audioDuration = event.currentTarget.duration;
