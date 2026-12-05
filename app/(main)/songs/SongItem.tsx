@@ -2,7 +2,12 @@
 
 import { Button } from "@/components/ui/button";
 import type { Song } from "@prisma/client";
-import { Mic, Music, Pause, Play } from "lucide-react";
+import { Maximize2, Mic, Minus, Music, Pause, Play, Plus, X } from "lucide-react";
+import {
+  Dialog,
+  DialogContent,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import Image from "next/image";
 import { useRef, useState } from "react";
 
@@ -10,11 +15,17 @@ type SongItemProps = {
   song: Song;
 };
 
+const MIN_LYRICS_FONT_SIZE = 16;
+const MAX_LYRICS_FONT_SIZE = 36;
+const LYRICS_FONT_SIZE_STEP = 2;
+
 export default function SongItem({ song }: SongItemProps) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [activeTrack, setActiveTrack] = useState<"original" | "karaoke">("original");
   const [isLyricsExpanded, setIsLyricsExpanded] = useState(false);
+  const [isFullscreenOpen, setIsFullscreenOpen] = useState(false);
+  const [lyricsFontSize, setLyricsFontSize] = useState(22);
 
   const currentAudioUrl =
     activeTrack === "karaoke" && song.karaokeAudioUrl
@@ -137,25 +148,175 @@ export default function SongItem({ song }: SongItemProps) {
       )}
 
       {hasLyrics && (
-        <div className="space-y-2">
-          <Button
-            type="button"
-            size="sm"
-            variant="outline"
-            aria-expanded={isLyricsExpanded}
-            aria-controls={`lyrics-${song.id}`}
-            onClick={() => setIsLyricsExpanded((expanded) => !expanded)}
-            className="w-full"
-          >
-            {isLyricsExpanded ? "Hide lyrics / Сховати текст" : "Lyrics / Текст"}
-          </Button>
+        <>
+          <div className="grid grid-cols-2 gap-2">
+            <Button
+              type="button"
+              size="sm"
+              variant="outline"
+              aria-expanded={isLyricsExpanded}
+              aria-controls={`lyrics-${song.id}`}
+              onClick={() => setIsLyricsExpanded((expanded) => !expanded)}
+            >
+              {isLyricsExpanded ? "Hide lyrics / Сховати текст" : "Lyrics / Текст"}
+            </Button>
+            <Button
+              type="button"
+              size="sm"
+              variant="outline"
+              aria-label="Open full-screen lyrics"
+              onClick={() => setIsFullscreenOpen(true)}
+            >
+              <Maximize2 className="size-4" /> Full screen
+            </Button>
+          </div>
           {isLyricsExpanded && (
             <pre
               id={`lyrics-${song.id}`}
               className="bg-muted/50 whitespace-pre-wrap break-words rounded-md p-3 font-sans text-sm leading-relaxed"
             >{song.lyrics}</pre>
           )}
-        </div>
+          <Dialog
+            open={isFullscreenOpen}
+            onOpenChange={(open) => setIsFullscreenOpen(open)}
+          >
+            <DialogContent
+              showCloseButton={false}
+              className="h-dvh w-screen max-w-none overflow-hidden rounded-none border-0 p-0 sm:max-w-none"
+              style={{
+                top: 0,
+                left: 0,
+                width: "100vw",
+                height: "100dvh",
+                maxWidth: "none",
+                transform: "none",
+                translate: "none",
+                display: "flex",
+                flexDirection: "column",
+                gap: 0,
+                padding: 0,
+              }}
+            >
+              <div
+                className="flex items-start justify-between gap-4 border-b px-4 pb-3"
+                style={{ paddingTop: "max(1rem, env(safe-area-inset-top))" }}
+              >
+                <div className="min-w-0 space-y-1">
+                  <DialogTitle className="truncate text-lg font-semibold">
+                    {song.title}
+                  </DialogTitle>
+                  <p className="text-muted-foreground text-sm">
+                    Track {song.trackNumber}
+                  </p>
+                </div>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="icon"
+                  aria-label="Close full-screen lyrics"
+                  onClick={() => setIsFullscreenOpen(false)}
+                >
+                  <X className="size-5" />
+                </Button>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b px-4 py-3">
+                {hasBothTracks && (
+                  <div className="flex gap-2" role="group" aria-label="Audio version">
+                    <Button
+                      type="button"
+                      size="sm"
+                      variant={activeTrack === "original" ? "secondary" : "outline"}
+                      aria-pressed={activeTrack === "original"}
+                      onClick={() => switchTrack("original")}
+                    >
+                      <Music className="size-4" /> Original
+                    </Button>
+                    <Button
+                      type="button"
+                      size="sm"
+                      variant={activeTrack === "karaoke" ? "secondary" : "outline"}
+                      aria-pressed={activeTrack === "karaoke"}
+                      onClick={() => switchTrack("karaoke")}
+                    >
+                      <Mic className="size-4" /> Karaoke
+                    </Button>
+                  </div>
+                )}
+                <div className="flex items-center gap-2" role="group" aria-label="Lyrics font size">
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="icon-sm"
+                    aria-label="Decrease lyrics font size"
+                    disabled={lyricsFontSize <= MIN_LYRICS_FONT_SIZE}
+                    onClick={() =>
+                      setLyricsFontSize((size) =>
+                        Math.max(MIN_LYRICS_FONT_SIZE, size - LYRICS_FONT_SIZE_STEP),
+                      )
+                    }
+                  >
+                    <Minus className="size-4" />
+                  </Button>
+                  <span className="text-muted-foreground min-w-12 text-center text-sm tabular-nums">
+                    {lyricsFontSize}px
+                  </span>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="icon-sm"
+                    aria-label="Increase lyrics font size"
+                    disabled={lyricsFontSize >= MAX_LYRICS_FONT_SIZE}
+                    onClick={() =>
+                      setLyricsFontSize((size) =>
+                        Math.min(MAX_LYRICS_FONT_SIZE, size + LYRICS_FONT_SIZE_STEP),
+                      )
+                    }
+                  >
+                    <Plus className="size-4" />
+                  </Button>
+                </div>
+              </div>
+
+              <div className="min-h-0 flex-1 overflow-y-auto px-6 py-5">
+                <pre
+                  className="whitespace-pre-wrap break-words font-sans leading-relaxed"
+                  style={{ fontSize: `${lyricsFontSize}px` }}
+                >{song.lyrics}</pre>
+              </div>
+
+              <div
+                className="space-y-2 border-t bg-background px-4 pt-3"
+                style={{ paddingBottom: "max(1rem, env(safe-area-inset-bottom))" }}
+              >
+                <p className="text-muted-foreground truncate text-center text-sm">
+                  {activeTrack === "karaoke" ? "Karaoke" : "Original"} · {song.title}
+                </p>
+                {currentAudioUrl ? (
+                  <Button
+                    size="lg"
+                    onClick={togglePlay}
+                    className="w-full"
+                  >
+                    {isPlaying ? (
+                      <>
+                        <Pause className="mr-2 size-4" /> Pause
+                      </>
+                    ) : (
+                      <>
+                        <Play className="mr-2 size-4" /> Play
+                      </>
+                    )}
+                  </Button>
+                ) : (
+                  <p className="text-muted-foreground text-center text-sm">
+                    No audio available
+                  </p>
+                )}
+              </div>
+            </DialogContent>
+          </Dialog>
+        </>
       )}
     </div>
   );
