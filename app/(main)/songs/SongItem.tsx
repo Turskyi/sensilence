@@ -19,6 +19,13 @@ const MIN_LYRICS_FONT_SIZE = 16;
 const MAX_LYRICS_FONT_SIZE = 36;
 const LYRICS_FONT_SIZE_STEP = 2;
 
+function formatTime(seconds: number) {
+  const totalSeconds = Number.isFinite(seconds) ? Math.max(0, Math.floor(seconds)) : 0;
+  const minutes = Math.floor(totalSeconds / 60);
+  const remainingSeconds = String(totalSeconds % 60).padStart(2, "0");
+  return `${minutes}:${remainingSeconds}`;
+}
+
 export default function SongItem({ song }: SongItemProps) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -26,6 +33,8 @@ export default function SongItem({ song }: SongItemProps) {
   const [isLyricsExpanded, setIsLyricsExpanded] = useState(false);
   const [isFullscreenOpen, setIsFullscreenOpen] = useState(false);
   const [lyricsFontSize, setLyricsFontSize] = useState(22);
+  const [playbackPosition, setPlaybackPosition] = useState(0);
+  const [duration, setDuration] = useState(0);
 
   const currentAudioUrl =
     activeTrack === "karaoke" && song.karaokeAudioUrl
@@ -53,7 +62,18 @@ export default function SongItem({ song }: SongItemProps) {
       audio.pause();
       setIsPlaying(false);
     }
+    setPlaybackPosition(0);
+    setDuration(0);
     setActiveTrack(mode);
+  };
+
+  const seekTo = (position: number) => {
+    const audio = audioRef.current;
+    if (!audio || !Number.isFinite(audio.duration)) return;
+
+    const nextPosition = Math.min(Math.max(position, 0), audio.duration);
+    audio.currentTime = nextPosition;
+    setPlaybackPosition(nextPosition);
   };
 
   const hasBothTracks = Boolean(song.audioUrl && song.karaokeAudioUrl);
@@ -124,7 +144,20 @@ export default function SongItem({ song }: SongItemProps) {
             ref={audioRef}
             src={currentAudioUrl}
             preload="none"
-            onEnded={() => setIsPlaying(false)}
+            onLoadedMetadata={(event) => {
+              const audio = event.currentTarget;
+              setDuration(Number.isFinite(audio.duration) ? audio.duration : 0);
+              setPlaybackPosition(audio.currentTime);
+            }}
+            onDurationChange={(event) => {
+              const audioDuration = event.currentTarget.duration;
+              setDuration(Number.isFinite(audioDuration) ? audioDuration : 0);
+            }}
+            onTimeUpdate={(event) => setPlaybackPosition(event.currentTarget.currentTime)}
+            onEnded={(event) => {
+              setIsPlaying(false);
+              setPlaybackPosition(event.currentTarget.currentTime);
+            }}
           />
           <Button
             size="sm"
@@ -292,6 +325,27 @@ export default function SongItem({ song }: SongItemProps) {
                 <p className="text-muted-foreground truncate text-center text-sm">
                   {activeTrack === "karaoke" ? "Karaoke" : "Original"} · {song.title}
                 </p>
+                {currentAudioUrl && (
+                  <div className="flex items-center gap-3">
+                    <span className="text-muted-foreground w-10 text-right text-xs tabular-nums">
+                      {formatTime(playbackPosition)}
+                    </span>
+                    <input
+                      type="range"
+                      min={0}
+                      max={duration > 0 ? duration : 1}
+                      step={0.1}
+                      value={Math.min(playbackPosition, duration)}
+                      onChange={(event) => seekTo(Number(event.currentTarget.value))}
+                      disabled={duration <= 0}
+                      aria-label="Seek playback position"
+                      className="accent-primary h-2 w-full cursor-pointer disabled:cursor-not-allowed disabled:opacity-50"
+                    />
+                    <span className="text-muted-foreground w-10 text-xs tabular-nums">
+                      {formatTime(duration)}
+                    </span>
+                  </div>
+                )}
                 {currentAudioUrl ? (
                   <Button
                     size="lg"
