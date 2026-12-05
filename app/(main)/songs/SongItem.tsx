@@ -390,21 +390,23 @@ export default function SongItem({ song }: SongItemProps) {
                   </div>
                 )}
                 {currentAudioUrl ? (
-                  <Button
-                    size="lg"
-                    onClick={togglePlay}
-                    className="w-full"
-                  >
-                    {isPlaying ? (
-                      <>
-                        <Pause className="mr-2 size-4" /> Pause
-                      </>
-                    ) : (
-                      <>
-                        <Play className="mr-2 size-4" /> Play
-                      </>
-                    )}
-                  </Button>
+                  <div className="flex justify-center">
+                    <Button
+                      size="lg"
+                      onClick={togglePlay}
+                      className="w-full sm:max-w-sm"
+                    >
+                      {isPlaying ? (
+                        <>
+                          <Pause className="mr-2 size-4" /> Pause
+                        </>
+                      ) : (
+                        <>
+                          <Play className="mr-2 size-4" /> Play
+                        </>
+                      )}
+                    </Button>
+                  </div>
                 ) : (
                   <p className="text-muted-foreground text-center text-sm">
                     No audio available
