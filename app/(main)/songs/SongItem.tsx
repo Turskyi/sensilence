@@ -14,6 +14,7 @@ export default function SongItem({ song }: SongItemProps) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [activeTrack, setActiveTrack] = useState<"original" | "karaoke">("original");
+  const [isLyricsExpanded, setIsLyricsExpanded] = useState(false);
 
   const currentAudioUrl =
     activeTrack === "karaoke" && song.karaokeAudioUrl
@@ -45,6 +46,7 @@ export default function SongItem({ song }: SongItemProps) {
   };
 
   const hasBothTracks = Boolean(song.audioUrl && song.karaokeAudioUrl);
+  const hasLyrics = Boolean(song.lyrics?.trim());
 
   return (
     <div className="group relative space-y-2.5 rounded-lg border p-3">
@@ -132,6 +134,28 @@ export default function SongItem({ song }: SongItemProps) {
         </>
       ) : (
         <p className="text-muted-foreground text-sm">No audio available</p>
+      )}
+
+      {hasLyrics && (
+        <div className="space-y-2">
+          <Button
+            type="button"
+            size="sm"
+            variant="outline"
+            aria-expanded={isLyricsExpanded}
+            aria-controls={`lyrics-${song.id}`}
+            onClick={() => setIsLyricsExpanded((expanded) => !expanded)}
+            className="w-full"
+          >
+            {isLyricsExpanded ? "Hide lyrics / Сховати текст" : "Lyrics / Текст"}
+          </Button>
+          {isLyricsExpanded && (
+            <pre
+              id={`lyrics-${song.id}`}
+              className="bg-muted/50 whitespace-pre-wrap break-words rounded-md p-3 font-sans text-sm leading-relaxed"
+            >{song.lyrics}</pre>
+          )}
+        </div>
       )}
     </div>
   );

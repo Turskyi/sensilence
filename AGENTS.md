@@ -1,3 +1,5 @@
+Project maintainer and owner: Dmytro Turskyi, former keyboardist of Відчуття.Тиші and Zigmund Afraid (2009–2013), co-author of most songs released during that period ([Wikipedia](https://uk.wikipedia.org/wiki/Відчуття.Тиші)).
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know

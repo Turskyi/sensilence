@@ -47,7 +47,7 @@ model Song {
   coverUrl    String? // was imageResource in Android, per-song cover if different from album
   audioUrl        String? // was audioLink in Android, streaming URL only, never stored bytes
   karaokeAudioUrl String? // instrumental / karaoke audio track URL
-  lyrics          String? // add if Android has it, otherwise keep for later
+  lyrics          String? // null when Android has no lyrics for the song
 
   band Band @default(SENSE_OF_SILENCE)
 

@@ -1,4 +1,5 @@
 import "dotenv/config";
+import { readFile } from "node:fs/promises";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient } from "@prisma/client";
 
@@ -89,8 +90,139 @@ const albums = [
   },
 ];
 
-try {
+const androidSongLyrics = [
+  { albumSlug: "vidchuttya-tyshi-lp", trackNumber: 1, title: "Зима", resource: "lyrics_winter" },
+  { albumSlug: "vidchuttya-tyshi-lp", trackNumber: 2, title: "Noli Respicere", resource: "lyrics_noli_respicere" },
+  { albumSlug: "vidchuttya-tyshi-lp", trackNumber: 3, title: "Востаннє", resource: "lyrics_last_time" },
+  { albumSlug: "vidchuttya-tyshi-lp", trackNumber: 4, title: "Смак Мого Забуття", resource: "lyrics_taste_of_my_oblivion" },
+  { albumSlug: "vidchuttya-tyshi-lp", trackNumber: 5, title: "Промені", resource: "lyrics_rays" },
+  { albumSlug: "vidchuttya-tyshi-lp", trackNumber: 6, title: "Безодня", resource: "lyrics_abyss" },
+  { albumSlug: "vidchuttya-tyshi-lp", trackNumber: 7, title: "Не край", resource: "lyrics_not_the_end" },
+  { albumSlug: "vidchuttya-tyshi-lp", trackNumber: 8, title: "Знову Страх", resource: "lyrics_fear_again" },
+  { albumSlug: "vidchuttya-tyshi-lp", trackNumber: 9, title: "Навпіл", resource: "lyrics_in_half" },
+  { albumSlug: "vidchuttya-tyshi-lp", trackNumber: 10, title: "Зап'ястя", resource: "lyrics_wrist" },
+  { albumSlug: "vidchuttya-tyshi-lp", trackNumber: 11, title: "Падаю", resource: "lyrics_falling" },
+  { albumSlug: "vidchuttya-tyshi-lp", trackNumber: 12, title: "Навесні", resource: "lyrics_in_the_spring" },
+  { albumSlug: "vidchuttya-tyshi-lp", trackNumber: 13, title: "Алєся (Пєсняри cover)", resource: "lyrics_alesia" },
+  { albumSlug: "zombi", trackNumber: 1, title: "Зомбі", resource: "lyrics_zombi" },
+  { albumSlug: "zombi", trackNumber: 2, title: "Зомбі (aContrari Post-Apocalyptic Dubstep Mix)", resource: "lyrics_zombi" },
+  { albumSlug: "zombi", trackNumber: 3, title: "ゾンビ", resource: "lyrics_japanese_zombie" },
+  { albumSlug: "zombi", trackNumber: 4, title: "Зомбі (instrumental)", resource: "lyrics_zombi" },
+  { albumSlug: "crime", trackNumber: 1, title: "До Астарти", resource: "lyrics_to_astarta" },
+  { albumSlug: "crime", trackNumber: 2, title: "angelscream", resource: "lyrics_angelscream" },
+  { albumSlug: "crime", trackNumber: 3, title: "Зомбі (album version)", resource: "lyrics_zombi" },
+  { albumSlug: "crime", trackNumber: 4, title: "Не хотів", resource: "lyrics_did_not_want" },
+  { albumSlug: "crime", trackNumber: 5, title: "Злочин", resource: "lyrics_crime" },
+  { albumSlug: "bonus", trackNumber: 2, title: "Відлітай (demo)", resource: "lyrics_fly_away" },
+  { albumSlug: "bonus", trackNumber: 3, title: "шепіт", resource: "lyrics_whisper" },
+  { albumSlug: "bonus", trackNumber: 4, title: "Число ненависті", resource: "lyrics_hate_number" },
+  { albumSlug: "zigmund-afraid", trackNumber: 1, title: "Abroad", resource: "lyrics_abroad" },
+  { albumSlug: "zigmund-afraid", trackNumber: 3, title: "Pleasure was mine (∞)", resource: "lyrics_pleasure_was_mine" },
+];
+
+const androidSongsWithoutLyrics = [
+  { albumSlug: "bonus", trackNumber: 1, title: "Noli Respicere (Culturno rmx)" },
+  { albumSlug: "zigmund-afraid", trackNumber: 2, title: "Abroad (Retroflex Encoded)" },
+];
+
+function decodeAndroidResourceText(value) {
+  const xmlDecoded = value.replace(/&(#x[\da-f]+|#\d+|amp|lt|gt|quot|apos);/gi, (_, entity) => {
+    if (entity[0] !== "#") {
+      return { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'" }[entity.toLowerCase()];
+    }
+    const codePoint = entity[1].toLowerCase() === "x"
+      ? Number.parseInt(entity.slice(2), 16)
+      : Number.parseInt(entity.slice(1), 10);
+    return String.fromCodePoint(codePoint);
+  });
+
+  return xmlDecoded.replace(/\\(u[0-9a-f]{4}|[\s\S])/gi, (match, escaped) => {
+    if (escaped[0].toLowerCase() === "u") {
+      return String.fromCharCode(Number.parseInt(escaped.slice(1), 16));
+    }
+    return { n: "\n", r: "\r", t: "\t", "\\": "\\", "'": "'", '"': '"' }[escaped] ?? match;
+  });
+}
+
+function readAndroidLyricsResources(xml) {
+  const resources = new Map();
+  for (const [, attributes, value] of xml.matchAll(/<string\b([^>]*)>([\s\S]*?)<\/string>/g)) {
+    const name = attributes.match(/\bname="([^"]+)"/)?.[1];
+    if (name?.startsWith("lyrics_")) {
+      resources.set(name, decodeAndroidResourceText(value));
+    }
+  }
+  return resources;
+}
+
+async function updateAndroidLyrics(xmlPath) {
+  const xml = await readFile(xmlPath, "utf8");
+  const resources = readAndroidLyricsResources(xml);
+  const missingResources = androidSongLyrics
+    .filter(({ resource }) => !resources.has(resource))
+    .map(({ resource }) => resource);
+  if (missingResources.length > 0) {
+    throw new Error(`Missing Android lyric resources: ${missingResources.join(", ")}`);
+  }
+
   await prisma.$transaction(async (transaction) => {
+    for (const song of androidSongLyrics) {
+      const matches = await transaction.song.findMany({
+        where: {
+          title: song.title,
+          trackNumber: song.trackNumber,
+          album: { is: { slug: song.albumSlug } },
+        },
+        select: { id: true },
+        take: 2,
+      });
+      if (matches.length !== 1) {
+        throw new Error(`Expected one matching song for ${song.albumSlug} track ${song.trackNumber}: ${song.title}`);
+      }
+      await transaction.song.update({
+        where: { id: matches[0].id },
+        data: { lyrics: resources.get(song.resource) },
+      });
+    }
+
+    for (const song of androidSongsWithoutLyrics) {
+      const matches = await transaction.song.findMany({
+        where: {
+          title: song.title,
+          trackNumber: song.trackNumber,
+          album: { is: { slug: song.albumSlug } },
+        },
+        select: { id: true },
+        take: 2,
+      });
+      if (matches.length !== 1) {
+        throw new Error(`Expected one matching song for ${song.albumSlug} track ${song.trackNumber}: ${song.title}`);
+      }
+      await transaction.song.update({
+        where: { id: matches[0].id },
+        data: { lyrics: null },
+      });
+    }
+  });
+
+  const songs = await prisma.song.findMany({
+    select: { title: true, lyrics: true },
+  });
+  const lyricsCount = songs.filter(({ lyrics }) => lyrics !== null && lyrics !== "").length;
+  const example = songs.find(({ lyrics }) => lyrics !== null && lyrics !== "");
+  console.log(`Total songs: ${songs.length}; with lyrics: ${lyricsCount}; without lyrics: ${songs.length - lyricsCount}.`);
+  console.log(`Songs updated with Android lyrics: ${androidSongLyrics.length}; songs without Android lyrics: ${androidSongsWithoutLyrics.length}.`);
+  console.log(`Songs with no Android lyrics: ${androidSongsWithoutLyrics.map(({ title }) => title).join(", ")}.`);
+  if (example) {
+    console.log(`Example (${example.title}; first 3 lines):\n${example.lyrics.split("\n").slice(0, 3).join("\n")}`);
+  }
+}
+
+try {
+  if (process.env.ANDROID_LYRICS_XML) {
+    await updateAndroidLyrics(process.env.ANDROID_LYRICS_XML);
+  } else {
+    await prisma.$transaction(async (transaction) => {
     for (const albumData of albums) {
       const coverUrl = albumData.songs[0]?.[2] ?? null;
       const album = await transaction.album.upsert({
@@ -145,6 +277,7 @@ try {
     prisma.song.count(),
   ]);
   console.log(`Seeded ${albumCount} albums and ${songCount} songs.`);
+  }
 } finally {
   await prisma.$disconnect();
 }
