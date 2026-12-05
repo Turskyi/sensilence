@@ -52,6 +52,53 @@ export default function SongItem({ song }: SongItemProps) {
     }
   }, [currentAudioUrl]);
 
+  useEffect(() => {
+    const syncFullscreenFromUrl = () => {
+      setIsFullscreenOpen(
+        new URLSearchParams(window.location.search).get("song") === song.id,
+      );
+    };
+
+    syncFullscreenFromUrl();
+    window.addEventListener("popstate", syncFullscreenFromUrl);
+    return () => window.removeEventListener("popstate", syncFullscreenFromUrl);
+  }, [song.id]);
+
+  const openFullscreen = () => {
+    const url = new URL(window.location.href);
+    url.searchParams.set("song", song.id);
+    window.history.pushState(
+      {
+        ...(window.history.state ?? {}),
+        sensilenceFullscreenSongId: song.id,
+      },
+      "",
+      `${url.pathname}${url.search}${url.hash}`,
+    );
+    setIsFullscreenOpen(true);
+  };
+
+  const closeFullscreen = () => {
+    const url = new URL(window.location.href);
+    if (url.searchParams.get("song") !== song.id) {
+      setIsFullscreenOpen(false);
+      return;
+    }
+
+    if (window.history.state?.sensilenceFullscreenSongId === song.id) {
+      window.history.back();
+      return;
+    }
+
+    url.searchParams.delete("song");
+    window.history.replaceState(
+      window.history.state,
+      "",
+      `${url.pathname}${url.search}${url.hash}`,
+    );
+    setIsFullscreenOpen(false);
+  };
+
   const togglePlay = async () => {
     if (!currentAudioUrl) return;
     const audio = audioRef.current;
@@ -241,7 +288,7 @@ export default function SongItem({ song }: SongItemProps) {
               size="sm"
               variant="outline"
               aria-label="Open full-screen lyrics"
-              onClick={() => setIsFullscreenOpen(true)}
+              onClick={openFullscreen}
             >
               <Maximize2 className="size-4" /> Full screen
             </Button>
@@ -254,7 +301,10 @@ export default function SongItem({ song }: SongItemProps) {
           )}
           <Dialog
             open={isFullscreenOpen}
-            onOpenChange={(open) => setIsFullscreenOpen(open)}
+            onOpenChange={(open) => {
+              if (open) openFullscreen();
+              else closeFullscreen();
+            }}
           >
             <DialogContent
               showCloseButton={false}
@@ -290,7 +340,7 @@ export default function SongItem({ song }: SongItemProps) {
                   variant="ghost"
                   size="icon"
                   aria-label="Close full-screen lyrics"
-                  onClick={() => setIsFullscreenOpen(false)}
+                  onClick={closeFullscreen}
                 >
                   <X className="size-5" />
                 </Button>
