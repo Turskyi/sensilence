@@ -34,6 +34,7 @@ export default function SongItem({ song }: SongItemProps) {
   const [isLyricsExpanded, setIsLyricsExpanded] = useState(false);
   const [isFullscreenOpen, setIsFullscreenOpen] = useState(false);
   const [lyricsFontSize, setLyricsFontSize] = useState(22);
+  const [lyricsView, setLyricsView] = useState<"text" | "image">("text");
   const [playbackPosition, setPlaybackPosition] = useState(0);
   const [duration, setDuration] = useState(0);
   const pendingTrackSwitchRef = useRef<{
@@ -144,6 +145,8 @@ export default function SongItem({ song }: SongItemProps) {
 
   const hasBothTracks = Boolean(song.audioUrl && song.karaokeAudioUrl);
   const hasLyrics = Boolean(song.lyrics?.trim());
+  const hasZombiLyricsImage =
+    song.title === "Зомбі" || song.title === "Зомбі (instrumental)";
 
   return (
     <div className="group relative space-y-2.5 rounded-lg border p-3">
@@ -369,47 +372,83 @@ export default function SongItem({ song }: SongItemProps) {
                     </Button>
                   </div>
                 )}
-                <div className="flex items-center gap-2" role="group" aria-label="Lyrics font size">
-                  <Button
-                    type="button"
-                    variant="outline"
-                    size="icon-sm"
-                    aria-label="Decrease lyrics font size"
-                    disabled={lyricsFontSize <= MIN_LYRICS_FONT_SIZE}
-                    onClick={() =>
-                      setLyricsFontSize((size) =>
-                        Math.max(MIN_LYRICS_FONT_SIZE, size - LYRICS_FONT_SIZE_STEP),
-                      )
-                    }
-                  >
-                    <Minus className="size-4" />
-                  </Button>
-                  <span className="text-muted-foreground min-w-12 text-center text-sm tabular-nums">
-                    {lyricsFontSize}px
-                  </span>
-                  <Button
-                    type="button"
-                    variant="outline"
-                    size="icon-sm"
-                    aria-label="Increase lyrics font size"
-                    disabled={lyricsFontSize >= MAX_LYRICS_FONT_SIZE}
-                    onClick={() =>
-                      setLyricsFontSize((size) =>
-                        Math.min(MAX_LYRICS_FONT_SIZE, size + LYRICS_FONT_SIZE_STEP),
-                      )
-                    }
-                  >
-                    <Plus className="size-4" />
-                  </Button>
-                </div>
+                {hasZombiLyricsImage && (
+                  <div className="flex gap-2" role="group" aria-label="Lyrics display">
+                    <Button
+                      type="button"
+                      size="sm"
+                      variant={lyricsView === "text" ? "secondary" : "outline"}
+                      aria-pressed={lyricsView === "text"}
+                      onClick={() => setLyricsView("text")}
+                    >
+                      Text
+                    </Button>
+                    <Button
+                      type="button"
+                      size="sm"
+                      variant={lyricsView === "image" ? "secondary" : "outline"}
+                      aria-pressed={lyricsView === "image"}
+                      onClick={() => setLyricsView("image")}
+                    >
+                      Image
+                    </Button>
+                  </div>
+                )}
+                {lyricsView === "text" && (
+                  <div className="flex items-center gap-2" role="group" aria-label="Lyrics font size">
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="icon-sm"
+                      aria-label="Decrease lyrics font size"
+                      disabled={lyricsFontSize <= MIN_LYRICS_FONT_SIZE}
+                      onClick={() =>
+                        setLyricsFontSize((size) =>
+                          Math.max(MIN_LYRICS_FONT_SIZE, size - LYRICS_FONT_SIZE_STEP),
+                        )
+                      }
+                    >
+                      <Minus className="size-4" />
+                    </Button>
+                    <span className="text-muted-foreground min-w-12 text-center text-sm tabular-nums">
+                      {lyricsFontSize}px
+                    </span>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="icon-sm"
+                      aria-label="Increase lyrics font size"
+                      disabled={lyricsFontSize >= MAX_LYRICS_FONT_SIZE}
+                      onClick={() =>
+                        setLyricsFontSize((size) =>
+                          Math.min(MAX_LYRICS_FONT_SIZE, size + LYRICS_FONT_SIZE_STEP),
+                        )
+                      }
+                    >
+                      <Plus className="size-4" />
+                    </Button>
+                  </div>
+                )}
               </div>
 
-              <div className="min-h-0 flex-1 overflow-y-auto px-6 py-5">
-                <pre
-                  className="whitespace-pre-wrap break-words font-sans leading-relaxed"
-                  style={{ fontSize: `${lyricsFontSize}px` }}
-                >{song.lyrics}</pre>
-              </div>
+              {lyricsView === "image" && hasZombiLyricsImage ? (
+                <div className="relative min-h-0 flex-1 overflow-hidden bg-black">
+                  <Image
+                    src="/images/lyrics/zombi.jpg"
+                    alt="Lyrics artwork for Зомбі"
+                    fill
+                    sizes="100vw"
+                    className="object-contain"
+                  />
+                </div>
+              ) : (
+                <div className="min-h-0 flex-1 overflow-y-auto px-6 py-5">
+                  <pre
+                    className="whitespace-pre-wrap break-words font-sans leading-relaxed"
+                    style={{ fontSize: `${lyricsFontSize}px` }}
+                  >{song.lyrics}</pre>
+                </div>
+              )}
 
               <div
                 className="space-y-2 border-t bg-background px-4 pt-3"
