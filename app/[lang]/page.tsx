@@ -235,7 +235,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
                 className="object-cover object-center"
               />
             </div>
-            <div className="relative aspect-[4/3]">
+            <div className="relative hidden aspect-[4/3] lg:block">
               <Image
                 src="/images/band/live-keys-blue.jpg"
                 alt=""
@@ -245,7 +245,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
                 className="object-cover object-center"
               />
             </div>
-            <div className="relative aspect-[4/3]">
+            <div className="relative hidden aspect-[4/3] lg:block">
               <Image
                 src="/images/band/shooting.jpg"
                 alt=""
