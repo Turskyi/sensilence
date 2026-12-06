@@ -170,13 +170,13 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
               </Link>
             </div>
           </div>
-          <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
+          <div className="group relative aspect-[4/3] overflow-hidden rounded-2xl">
             <Image
               src="/images/band/band-lineup-outside.jpg"
               alt="Відчуття.Тиші — фото гурту"
               fill
               sizes="(min-width: 1024px) 50vw, 100vw"
-              className="object-cover"
+              className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
             />
           </div>
         </div>
