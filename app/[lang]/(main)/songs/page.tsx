@@ -6,6 +6,7 @@ import {
 } from "@/lib/i18n";
 import prisma from "@/lib/prisma";
 import { Metadata } from "next";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import SongItem from "./SongItem";
 
@@ -46,9 +47,22 @@ export default async function Page({ params }: PageProps<"/[lang]/songs">) {
 
   return (
     <main className="mx-auto w-full max-w-7xl space-y-6 px-3 py-6">
-      <div className="space-y-1">
-        <h1 className="text-3xl font-bold">{dict.songsPage.heading}</h1>
-        <p>{dict.songsPage.subtitle}</p>
+      <div
+        className="relative isolate h-[200px] w-full overflow-hidden rounded-2xl bg-black sm:h-[280px]"
+      >
+        <Image
+          src="/images/band/live-keys-blue.jpg"
+          alt=""
+          fill
+          sizes="(min-width: 1280px) 1280px, 100vw"
+          className="object-cover"
+          style={{ objectPosition: "center 40%" }}
+        />
+        <div className="absolute inset-0 bg-linear-to-r from-black/90 via-black/55 to-black/20" />
+        <div className="relative z-10 flex h-full flex-col justify-center space-y-1 px-6 sm:px-10">
+          <h1 className="text-3xl font-bold">{dict.songsPage.heading}</h1>
+          <p>{dict.songsPage.subtitle}</p>
+        </div>
       </div>
       {albums.length === 0 ? (
         <p className="text-muted-foreground">{dict.songsPage.empty}</p>

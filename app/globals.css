@@ -191,10 +191,17 @@ input[type="range"].sensilence-range::-moz-range-thumb {
 /* Sticky photo section from setfht.on.ca idea - photo pinned, next section covers it */
 .sensilence-sticky-photo {
   position: sticky;
-  top: 0;
-  height: 100vh;
-  height: 100svh;
+  top: 4rem;
+  height: calc(100svh - 4rem);
   overflow: hidden;
+}
+
+@media (max-width: 1023px) {
+  .sensilence-sticky-photo {
+    position: relative;
+    top: auto;
+    height: min(60svh, 28rem);
+  }
 }
 
 /* Print: hide player / nav, show only content - replaces resume print CSS */
