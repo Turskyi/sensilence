@@ -106,7 +106,7 @@ const dictionaries = {
       english: "English",
     },
     home: {
-      subtitle: "Слухайте пісні онлайн. Без реєстрації та підписок.",
+      subtitle: "Український гурт із Запоріжжя. Пісні, тексти та караоке.",
       listenCta: "Слухати пісні",
     },
     songsPage: {
@@ -181,7 +181,7 @@ const dictionaries = {
       english: "English",
     },
     home: {
-      subtitle: "Listen to the songs. No login, no subscription.",
+      subtitle: "Ukrainian band from Zaporizhzhia. Songs, lyrics and karaoke.",
       listenCta: "Listen to songs",
     },
     songsPage: {
