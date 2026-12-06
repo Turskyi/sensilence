@@ -79,6 +79,44 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
                 >
                   Instagram
                 </Link>
+                <Link
+                  href="https://play.google.com/store/apps/details?id=com.music.android.sensilence"
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`${dict.footer.androidApp} — Google Play`}
+                  className="inline-flex min-h-11 items-center gap-2 rounded-md border border-white/40 bg-black px-3 py-1.5 text-white transition-colors hover:border-white hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+                >
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    className="size-6 shrink-0"
+                  >
+                    <path
+                      d="M4 3.2v17.6L13 12 4 3.2Z"
+                      fill="#34A853"
+                    />
+                    <path
+                      d="m4 3.2 11.3 6.1L13 12 4 3.2Z"
+                      fill="#FBBC04"
+                    />
+                    <path
+                      d="m13 12 2.3 2.7L4 20.8 13 12Z"
+                      fill="#4285F4"
+                    />
+                    <path
+                      d="m15.3 9.3 4.1 2.2a.6.6 0 0 1 0 1.1l-4.1 2.2L13 12l2.3-2.7Z"
+                      fill="#EA4335"
+                    />
+                  </svg>
+                  <span className="flex flex-col items-start leading-tight">
+                    <span className="text-[9px] font-medium uppercase tracking-wide text-white/75">
+                      {lang === "uk" ? "Завантажте з" : "Get it on"}
+                    </span>
+                    <span className="text-base font-semibold tracking-tight">
+                      Google Play
+                    </span>
+                  </span>
+                </Link>
               </div>
             </div>
           </div>
