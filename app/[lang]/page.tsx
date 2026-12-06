@@ -1,12 +1,27 @@
 import { buttonVariants } from "@/components/ui/button";
+import { getDictionary, isValidLocale, resolveLocale } from "@/lib/i18n";
 import { Metadata } from "next";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 
-export const metadata: Metadata = {
-  title: "Відчуття.Тиші — Sense.Of.Silence",
-};
+export async function generateMetadata({
+  params,
+}: PageProps<"/[lang]">): Promise<Metadata> {
+  const { lang } = await params;
+  const dict = getDictionary(resolveLocale(lang));
+  return {
+    title: dict.meta.homeTitle,
+  };
+}
 
-export default function Home() {
+export default async function Home({ params }: PageProps<"/[lang]">) {
+  const { lang } = await params;
+  if (!isValidLocale(lang)) {
+    notFound();
+  }
+
+  const dict = getDictionary(lang);
+
   return (
     <main className="flex min-h-screen flex-col items-center justify-center gap-6 px-5 py-12 text-center md:flex-row md:text-start lg:gap-12">
       <div className="max-w-prose space-y-3">
@@ -16,12 +31,13 @@ export default function Home() {
             Sense.Of.Silence
           </span>
         </h1>
-        <p className="text-lg text-muted-foreground">
-          Listen to the songs. No login, no subscription.
-        </p>
+        <p className="text-lg text-muted-foreground">{dict.home.subtitle}</p>
         <div className="flex flex-wrap justify-center gap-3 md:justify-start">
-          <Link href="/songs" className={buttonVariants({ size: "lg" })}>
-            Listen to songs
+          <Link
+            href={`/${lang}/songs`}
+            className={buttonVariants({ size: "lg" })}
+          >
+            {dict.home.listenCta}
           </Link>
           <Link
             href="https://www.facebook.com/sensilence"

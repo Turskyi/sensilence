@@ -1,19 +1,25 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
-import type { Song } from "@prisma/client";
-import { Maximize2, Mic, Minus, Music, Pause, Play, Plus, X } from "lucide-react";
 import {
   Dialog,
   DialogContent,
   DialogTitle,
 } from "@/components/ui/dialog";
+import {
+  type Locale,
+  getDictionary,
+  getLocalizedSongTitle,
+} from "@/lib/i18n";
+import type { Song } from "@prisma/client";
+import { Maximize2, Mic, Minus, Music, Pause, Play, Plus, X } from "lucide-react";
 import Image from "next/image";
-import { toast } from "sonner";
 import { useEffect, useRef, useState } from "react";
+import { toast } from "sonner";
 
 type SongItemProps = {
   song: Song;
+  lang: Locale;
 };
 
 const MIN_LYRICS_FONT_SIZE = 16;
@@ -27,7 +33,10 @@ function formatTime(seconds: number) {
   return `${minutes}:${remainingSeconds}`;
 }
 
-export default function SongItem({ song }: SongItemProps) {
+export default function SongItem({ song, lang }: SongItemProps) {
+  const dict = getDictionary(lang);
+  const displayTitle = getLocalizedSongTitle(song.title, lang);
+
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [activeTrack, setActiveTrack] = useState<"original" | "karaoke">("original");
@@ -153,7 +162,7 @@ export default function SongItem({ song }: SongItemProps) {
       {song.coverUrl ? (
         <Image
           src={song.coverUrl}
-          alt={song.title}
+          alt={displayTitle}
           width={400}
           height={400}
           className="aspect-square w-full rounded-md object-cover"
@@ -166,17 +175,19 @@ export default function SongItem({ song }: SongItemProps) {
 
       <div className="space-y-1">
         <div className="flex items-center justify-between gap-1">
-          <p className="leading-tight font-medium">{song.title}</p>
+          <p className="leading-tight font-medium">{displayTitle}</p>
           {song.karaokeAudioUrl && (
             <span
-              title="Karaoke version available"
+              title={dict.songItem.karaokeAvailableTitle}
               className="bg-primary/10 text-primary flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-semibold"
             >
-              <Mic className="size-3" /> Karaoke
+              <Mic className="size-3" /> {dict.songItem.karaokeBadge}
             </span>
           )}
         </div>
-        <p className="text-muted-foreground text-sm">Track {song.trackNumber}</p>
+        <p className="text-muted-foreground text-sm">
+          {dict.songItem.track} {song.trackNumber}
+        </p>
       </div>
 
       {hasBothTracks && (
@@ -190,7 +201,7 @@ export default function SongItem({ song }: SongItemProps) {
                 : "text-muted-foreground hover:text-foreground"
             }`}
           >
-            <Music className="size-3" /> Original
+            <Music className="size-3" /> {dict.songItem.original}
           </button>
           <button
             type="button"
@@ -201,7 +212,7 @@ export default function SongItem({ song }: SongItemProps) {
                 : "text-muted-foreground hover:text-foreground"
             }`}
           >
-            <Mic className="size-3" /> Karaoke
+            <Mic className="size-3" /> {dict.songItem.karaoke}
           </button>
         </div>
       )}
@@ -238,7 +249,7 @@ export default function SongItem({ song }: SongItemProps) {
                   .then(() => setIsPlaying(true))
                   .catch(() => {
                     setIsPlaying(false);
-                    toast.error("Unable to resume playback after switching tracks.");
+                    toast.error(dict.songItem.resumeError);
                   });
               }
             }}
@@ -260,17 +271,19 @@ export default function SongItem({ song }: SongItemProps) {
           >
             {isPlaying ? (
               <>
-                <Pause className="mr-2 size-4" /> Pause {activeTrack === "karaoke" ? "(Karaoke)" : ""}
+                <Pause className="mr-2 size-4" /> {dict.songItem.pause}{" "}
+                {activeTrack === "karaoke" ? `(${dict.songItem.karaoke})` : ""}
               </>
             ) : (
               <>
-                <Play className="mr-2 size-4" /> Play {activeTrack === "karaoke" ? "(Karaoke)" : ""}
+                <Play className="mr-2 size-4" /> {dict.songItem.play}{" "}
+                {activeTrack === "karaoke" ? `(${dict.songItem.karaoke})` : ""}
               </>
             )}
           </Button>
         </>
       ) : (
-        <p className="text-muted-foreground text-sm">No audio available</p>
+        <p className="text-muted-foreground text-sm">{dict.songItem.noAudio}</p>
       )}
 
       {hasLyrics && (
@@ -284,16 +297,18 @@ export default function SongItem({ song }: SongItemProps) {
               aria-controls={`lyrics-${song.id}`}
               onClick={() => setIsLyricsExpanded((expanded) => !expanded)}
             >
-              {isLyricsExpanded ? "Hide lyrics / Сховати текст" : "Lyrics / Текст"}
+              {isLyricsExpanded
+                ? dict.songItem.hideLyrics
+                : dict.songItem.showLyrics}
             </Button>
             <Button
               type="button"
               size="sm"
               variant="outline"
-              aria-label="Open full-screen lyrics"
+              aria-label={dict.songItem.openFullscreenAria}
               onClick={openFullscreen}
             >
-              <Maximize2 className="size-4" /> Full screen
+              <Maximize2 className="size-4" /> {dict.songItem.fullScreen}
             </Button>
           </div>
           {isLyricsExpanded && (
@@ -332,17 +347,17 @@ export default function SongItem({ song }: SongItemProps) {
               >
                 <div className="min-w-0 space-y-1">
                   <DialogTitle className="truncate text-lg font-semibold">
-                    {song.title}
+                    {displayTitle}
                   </DialogTitle>
                   <p className="text-muted-foreground text-sm">
-                    Track {song.trackNumber}
+                    {dict.songItem.track} {song.trackNumber}
                   </p>
                 </div>
                 <Button
                   type="button"
                   variant="ghost"
                   size="icon"
-                  aria-label="Close full-screen lyrics"
+                  aria-label={dict.songItem.closeFullscreenAria}
                   onClick={closeFullscreen}
                 >
                   <X className="size-5" />
@@ -351,7 +366,11 @@ export default function SongItem({ song }: SongItemProps) {
 
               <div className="flex flex-wrap items-center justify-between gap-3 border-b px-4 py-3">
                 {hasBothTracks && (
-                  <div className="flex gap-2" role="group" aria-label="Audio version">
+                  <div
+                    className="flex gap-2"
+                    role="group"
+                    aria-label={dict.songItem.audioVersionAria}
+                  >
                     <Button
                       type="button"
                       size="sm"
@@ -359,7 +378,7 @@ export default function SongItem({ song }: SongItemProps) {
                       aria-pressed={activeTrack === "original"}
                       onClick={() => switchTrack("original")}
                     >
-                      <Music className="size-4" /> Original
+                      <Music className="size-4" /> {dict.songItem.original}
                     </Button>
                     <Button
                       type="button"
@@ -368,12 +387,16 @@ export default function SongItem({ song }: SongItemProps) {
                       aria-pressed={activeTrack === "karaoke"}
                       onClick={() => switchTrack("karaoke")}
                     >
-                      <Mic className="size-4" /> Karaoke
+                      <Mic className="size-4" /> {dict.songItem.karaoke}
                     </Button>
                   </div>
                 )}
                 {hasZombiLyricsImage && (
-                  <div className="flex gap-2" role="group" aria-label="Lyrics display">
+                  <div
+                    className="flex gap-2"
+                    role="group"
+                    aria-label={dict.songItem.lyricsDisplayAria}
+                  >
                     <Button
                       type="button"
                       size="sm"
@@ -381,7 +404,7 @@ export default function SongItem({ song }: SongItemProps) {
                       aria-pressed={lyricsView === "text"}
                       onClick={() => setLyricsView("text")}
                     >
-                      Text
+                      {dict.songItem.textView}
                     </Button>
                     <Button
                       type="button"
@@ -390,17 +413,21 @@ export default function SongItem({ song }: SongItemProps) {
                       aria-pressed={lyricsView === "image"}
                       onClick={() => setLyricsView("image")}
                     >
-                      Image
+                      {dict.songItem.imageView}
                     </Button>
                   </div>
                 )}
                 {lyricsView === "text" && (
-                  <div className="flex items-center gap-2" role="group" aria-label="Lyrics font size">
+                  <div
+                    className="flex items-center gap-2"
+                    role="group"
+                    aria-label={dict.songItem.lyricsFontSizeAria}
+                  >
                     <Button
                       type="button"
                       variant="outline"
                       size="icon-sm"
-                      aria-label="Decrease lyrics font size"
+                      aria-label={dict.songItem.decreaseFontAria}
                       disabled={lyricsFontSize <= MIN_LYRICS_FONT_SIZE}
                       onClick={() =>
                         setLyricsFontSize((size) =>
@@ -417,7 +444,7 @@ export default function SongItem({ song }: SongItemProps) {
                       type="button"
                       variant="outline"
                       size="icon-sm"
-                      aria-label="Increase lyrics font size"
+                      aria-label={dict.songItem.increaseFontAria}
                       disabled={lyricsFontSize >= MAX_LYRICS_FONT_SIZE}
                       onClick={() =>
                         setLyricsFontSize((size) =>
@@ -435,7 +462,7 @@ export default function SongItem({ song }: SongItemProps) {
                 <div className="relative min-h-0 flex-1 overflow-hidden bg-black">
                   <Image
                     src="/images/lyrics/zombi.jpg"
-                    alt="Lyrics artwork for Зомбі"
+                    alt={dict.songItem.zombiArtworkAlt}
                     fill
                     sizes="100vw"
                     className="object-contain"
@@ -455,7 +482,10 @@ export default function SongItem({ song }: SongItemProps) {
                 style={{ paddingBottom: "max(1rem, env(safe-area-inset-bottom))" }}
               >
                 <p className="text-muted-foreground truncate text-center text-sm">
-                  {activeTrack === "karaoke" ? "Karaoke" : "Original"} · {song.title}
+                  {activeTrack === "karaoke"
+                    ? dict.songItem.karaoke
+                    : dict.songItem.original}{" "}
+                  · {displayTitle}
                 </p>
                 {currentAudioUrl && (
                   <div className="flex items-center gap-3">
@@ -470,7 +500,7 @@ export default function SongItem({ song }: SongItemProps) {
                       value={Math.min(playbackPosition, duration)}
                       onChange={(event) => seekTo(Number(event.currentTarget.value))}
                       disabled={duration <= 0}
-                      aria-label="Seek playback position"
+                      aria-label={dict.songItem.seekAria}
                       className="accent-primary h-2 w-full cursor-pointer disabled:cursor-not-allowed disabled:opacity-50"
                     />
                     <span className="text-muted-foreground w-10 text-xs tabular-nums">
@@ -487,18 +517,18 @@ export default function SongItem({ song }: SongItemProps) {
                     >
                       {isPlaying ? (
                         <>
-                          <Pause className="mr-2 size-4" /> Pause
+                          <Pause className="mr-2 size-4" /> {dict.songItem.pause}
                         </>
                       ) : (
                         <>
-                          <Play className="mr-2 size-4" /> Play
+                          <Play className="mr-2 size-4" /> {dict.songItem.play}
                         </>
                       )}
                     </Button>
                   </div>
                 ) : (
                   <p className="text-muted-foreground text-center text-sm">
-                    No audio available
+                    {dict.songItem.noAudio}
                   </p>
                 )}
               </div>
