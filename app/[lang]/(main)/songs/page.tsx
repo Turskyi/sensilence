@@ -51,7 +51,7 @@ export default async function Page({ params }: PageProps<"/[lang]/songs">) {
         className="relative isolate h-[200px] w-full overflow-hidden rounded-2xl bg-black sm:h-[280px]"
       >
         <Image
-          src="/images/band/live-keys-blue.jpg"
+          src="/images/band/keys-hands-bw.jpg"
           alt=""
           fill
           sizes="(min-width: 1280px) 1280px, 100vw"
