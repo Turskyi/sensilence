@@ -184,31 +184,55 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 
       <section
         aria-labelledby="listen-band-title"
-        className="relative h-[160svh] lg:h-[200svh]"
+        className="relative z-10 bg-black lg:h-[200svh]"
       >
-        <div className="sticky top-0 z-0 h-[80svh] overflow-hidden lg:h-[100svh]">
-          <Image
-            src="/images/band/band-walking-forest.jpg"
-            alt=""
-            fill
-            sizes="100vw"
-            className="object-cover"
-          />
-          <div className="absolute inset-0 bg-linear-to-b from-black/35 via-black/45 to-black/65" />
-          <div className="relative z-10 mx-auto flex h-full max-w-4xl flex-col items-center justify-center gap-4 px-5 text-center sm:px-8 lg:gap-5">
-            <h2
-              id="listen-band-title"
-              className="text-3xl font-bold sm:text-4xl lg:text-5xl"
-            >
-              {dict.home.listenCta}
-            </h2>
-            <p className="leading-relaxed text-white/85">{sectionCopy}</p>
-            <Link
-              href={`/${lang}/songs`}
-              className={buttonVariants({ size: "lg" })}
-            >
-              {dict.home.listenCta}
-            </Link>
+        <div className="relative lg:sticky lg:top-16 lg:flex lg:h-[calc(100svh_-_4rem)] lg:items-start">
+          <div className="relative grid w-full grid-cols-1 lg:grid-cols-3">
+            <div className="relative aspect-[4/3]">
+              <Image
+                src="/images/band/band-walking-forest.jpg"
+                alt=""
+                fill
+                sizes="(min-width: 1024px) 33vw, 100vw"
+                className="object-cover object-center"
+              />
+            </div>
+            <div className="relative aspect-[4/3]">
+              <Image
+                src="/images/band/live-keys-blue.jpg"
+                alt=""
+                fill
+                sizes="(min-width: 1024px) 33vw, 100vw"
+                className="object-cover object-center"
+              />
+            </div>
+            <div className="relative aspect-[4/3]">
+              <Image
+                src="/images/band/shooting.jpg"
+                alt=""
+                fill
+                sizes="(min-width: 1024px) 33vw, 100vw"
+                className="object-cover object-center"
+              />
+            </div>
+            <div className="absolute inset-0 bg-black/55" />
+            <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-4 px-5 text-center sm:px-8 lg:gap-5">
+              <h2
+                id="listen-band-title"
+                className="text-3xl font-bold sm:text-4xl lg:text-5xl"
+              >
+                {dict.home.listenCta}
+              </h2>
+              <p className="max-w-3xl leading-relaxed text-white/85">
+                {sectionCopy}
+              </p>
+              <Link
+                href={`/${lang}/songs`}
+                className={buttonVariants({ size: "lg" })}
+              >
+                {dict.home.listenCta} →
+              </Link>
+            </div>
           </div>
         </div>
       </section>
