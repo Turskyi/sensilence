@@ -184,7 +184,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 
       <section
         aria-labelledby="listen-band-title"
-        className="relative z-10 bg-black lg:h-[200svh]"
+        className="relative z-10 bg-black lg:h-[76svh]"
       >
         <div className="relative lg:sticky lg:top-16 lg:flex lg:h-[calc(100svh_-_4rem)] lg:items-start">
           <div className="relative grid w-full grid-cols-1 lg:grid-cols-3">
@@ -203,6 +203,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
                 alt=""
                 fill
                 sizes="(min-width: 1024px) 33vw, 100vw"
+                loading="eager"
                 className="object-cover object-center"
               />
             </div>
