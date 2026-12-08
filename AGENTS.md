@@ -1,5 +1,9 @@
 Project maintainer and owner: Dmytro Turskyi, former keyboardist of Відчуття.Тиші and Zigmund Afraid (2009–2013), co-author of most songs released during that period ([Wikipedia](https://uk.wikipedia.org/wiki/Відчуття.Тиші)).
 
+## Lyrics & Content Source of Truth
+
+- [https://github.com/Turskyi/sensilence/blob/main/data/songs.json](https://github.com/Turskyi/sensilence/blob/main/data/songs.json) is the source of truth for all lyrics and song metadata. Do not sync lyrics or song data from the Android version anymore.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know
