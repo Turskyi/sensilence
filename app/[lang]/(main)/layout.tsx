@@ -35,7 +35,13 @@ export default async function Layout({
           <p className="text-sm text-muted-foreground">
             {dict.footer.copyright}
           </p>
-          <div className="flex flex-wrap gap-4 text-sm">
+          <div className="flex flex-wrap items-center gap-4 text-sm">
+            <a
+              href={`/${lang}/privacy`}
+              className="text-muted-foreground hover:text-foreground"
+            >
+              {dict.footer.privacyPolicy}
+            </a>
             {socialLinks.map((link) => (
               <a
                 key={link.href}

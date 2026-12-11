@@ -6,6 +6,13 @@ export const DEFAULT_LOCALE: Locale = "uk";
 
 export const LOCALE_COOKIE_NAME = "sensilence_lang";
 
+export const PRIVACY_LAST_UPDATED = {
+  uk: "грудень 2026 р.",
+  en: "December 2026",
+} as const;
+
+export const SITE_URL = "https://sensilence.vercel.app";
+
 export function isValidLocale(value: string | undefined | null): value is Locale {
   return value === "uk" || value === "en";
 }
@@ -98,6 +105,26 @@ const dictionaries = {
       facebookGroup: "Група у Facebook",
       instagram: "Instagram",
       androidApp: "Android-застосунок",
+      privacyPolicy: "Політика конфіденційності",
+    },
+    privacy: {
+      title: "Політика конфіденційності",
+      lastUpdated: `Останнє оновлення: ${PRIVACY_LAST_UPDATED.uk}`,
+      intro: `Ця Політика конфіденційності пояснює, як вебсайт «Відчуття.Тиші» (Sense.Of.Silence) за адресою ${SITE_URL} та відповідний мобільний додаток обробляють інформацію.`,
+      sections: {
+        webAnalytics: {
+          title: "Вебсайт та аналітика",
+          content: `Вебсайт розташований за адресою ${SITE_URL} і використовує Google Analytics для збору загальної та анонімної статистики відвідувачів (кількість користувачів, перегляди сторінок) з метою покращення роботи сайту.`,
+        },
+        iosApp: {
+          title: "Мобільний додаток для iOS",
+          content: "Мобільний додаток «Відчуття.Тиші» для iOS не збирає жодних персональних даних користувачів і не використовує трекінг (NSPrivacyTracking = false, збір даних відсутній).",
+        },
+        contact: {
+          title: "Контакти",
+          content: "Якщо у вас виникли запитання щодо цієї Політики конфіденційності, будь ласка, звертайтеся за електронною адресою: dmytro@turskyi.com.",
+        },
+      },
     },
     languageSwitcher: {
       buttonLabel: "Мова",
@@ -173,6 +200,26 @@ const dictionaries = {
       facebookGroup: "Facebook Group",
       instagram: "Instagram",
       androidApp: "Android App",
+      privacyPolicy: "Privacy Policy",
+    },
+    privacy: {
+      title: "Privacy Policy",
+      lastUpdated: `Last updated: ${PRIVACY_LAST_UPDATED.en}`,
+      intro: `This Privacy Policy explains how the «Відчуття.Тиші» (Sense.Of.Silence) website at ${SITE_URL} and companion mobile applications handle information.`,
+      sections: {
+        webAnalytics: {
+          title: "Website & Analytics",
+          content: `The website hosted at ${SITE_URL} uses Google Analytics to collect aggregate, anonymous visitor statistics (such as user counts and page views) to help improve the site experience.`,
+        },
+        iosApp: {
+          title: "iOS Mobile Application",
+          content: "The «Відчуття.Тиші» iOS mobile application does not collect any personal user data and does not track users (NSPrivacyTracking = false, no data collected).",
+        },
+        contact: {
+          title: "Contact Us",
+          content: "If you have any questions regarding this Privacy Policy, please contact us at: dmytro@turskyi.com.",
+        },
+      },
     },
     languageSwitcher: {
       buttonLabel: "Language",
