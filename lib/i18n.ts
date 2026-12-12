@@ -105,6 +105,7 @@ const dictionaries = {
       facebookGroup: "Група у Facebook",
       instagram: "Instagram",
       androidApp: "Android-застосунок",
+      iosApp: "iOS-застосунок",
       privacyPolicy: "Політика конфіденційності",
     },
     privacy: {
@@ -200,6 +201,7 @@ const dictionaries = {
       facebookGroup: "Facebook Group",
       instagram: "Instagram",
       androidApp: "Android App",
+      iosApp: "iOS App",
       privacyPolicy: "Privacy Policy",
     },
     privacy: {

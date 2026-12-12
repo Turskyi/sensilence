@@ -25,6 +25,10 @@ export default async function Layout({
       href: "https://play.google.com/store/apps/details?id=com.music.android.sensilence",
       label: dict.footer.androidApp,
     },
+    {
+      href: "https://apps.apple.com/ca/app/%D0%B2%D1%96%D0%B4%D1%87%D1%83%D1%82%D1%82%D1%8F-%D1%82%D0%B8%D1%88%D1%96/id6844367315",
+      label: dict.footer.iosApp,
+    },
   ];
 
   return (
