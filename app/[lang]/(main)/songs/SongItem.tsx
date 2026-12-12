@@ -12,7 +12,7 @@ import {
   getLocalizedSongTitle,
 } from "@/lib/i18n";
 import type { Song } from "@prisma/client";
-import { Maximize2, Mic, Minus, Music, Pause, Play, Plus, X } from "lucide-react";
+import { Maximize2, Mic, Minus, Music, Pause, Play, Plus, Video, X } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
@@ -31,6 +31,23 @@ function formatTime(seconds: number) {
   const minutes = Math.floor(totalSeconds / 60);
   const remainingSeconds = String(totalSeconds % 60).padStart(2, "0");
   return `${minutes}:${remainingSeconds}`;
+}
+
+function getVideoUrl(title: string, band: string): string | null {
+  if (band === "SENSE_OF_SILENCE") {
+    if (title === "Навесні") {
+      return "https://www.youtube.com/watch?v=OFyjjMAcnEI";
+    }
+    if (title === "Зомбі") {
+      return "https://www.youtube.com/watch?v=lJ2hAnzpEao";
+    }
+  }
+  if (band === "ZIGMUND_AFRAID") {
+    if (title.startsWith("Pleasure was mine")) {
+      return "https://www.youtube.com/watch?v=qP3EHMQeFYM";
+    }
+  }
+  return null;
 }
 
 export default function SongItem({ song, lang }: SongItemProps) {
@@ -156,6 +173,7 @@ export default function SongItem({ song, lang }: SongItemProps) {
   const hasLyrics = Boolean(song.lyrics?.trim());
   const hasZombiLyricsImage =
     song.title === "Зомбі" || song.title === "Зомбі (instrumental)";
+  const videoUrl = getVideoUrl(song.title, song.band);
 
   return (
     <div className="group relative space-y-2.5 rounded-lg border p-3">
@@ -535,6 +553,20 @@ export default function SongItem({ song, lang }: SongItemProps) {
             </DialogContent>
           </Dialog>
         </>
+      )}
+
+      {videoUrl && (
+        <div className="pt-1">
+          <a
+            href={videoUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1.5 text-xs font-medium transition-colors underline underline-offset-2"
+          >
+            <Video className="size-3.5" />
+            {dict.songItem.watchOfficialClip}
+          </a>
+        </div>
       )}
     </div>
   );

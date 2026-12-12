@@ -10,6 +10,16 @@ const nextConfig: NextConfig = {
         pathname: "/s/**",
         search: "?dl=1",
       },
+      {
+        protocol: "https",
+        hostname: "img.youtube.com",
+        pathname: "/vi/**",
+      },
+      {
+        protocol: "https",
+        hostname: "i.ytimg.com",
+        pathname: "/vi/**",
+      },
     ],
   },
   experimental: {

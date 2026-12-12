@@ -1,4 +1,5 @@
 import { buttonVariants } from "@/components/ui/button";
+import OfficialVideos from "@/components/OfficialVideos";
 import { getDictionary, isValidLocale, resolveLocale } from "@/lib/i18n";
 import { Metadata } from "next";
 import Image from "next/image";
@@ -298,6 +299,8 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           </div>
         </div>
       </section>
+
+      <OfficialVideos title={dict.home.officialVideos} />
 
       <section
         id="contacts"

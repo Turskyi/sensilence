@@ -136,6 +136,7 @@ const dictionaries = {
     home: {
       subtitle: "Український гурт із Запоріжжя. Пісні, тексти та караоке.",
       listenCta: "Слухати пісні",
+      officialVideos: "Офіційні кліпи",
     },
     songsPage: {
       heading: "Пісні",
@@ -167,6 +168,7 @@ const dictionaries = {
       seekAria: "Позиція відтворення",
       resumeError:
         "Не вдалося відновити відтворення після перемикання доріжки.",
+      watchOfficialClip: "Дивитись офіційний кліп",
     },
     notFound: {
       title: "Сторінку не знайдено",
@@ -232,6 +234,7 @@ const dictionaries = {
     home: {
       subtitle: "Ukrainian band from Zaporizhzhia. Songs, lyrics and karaoke.",
       listenCta: "Listen to songs",
+      officialVideos: "Official Videos",
     },
     songsPage: {
       heading: "Songs",
@@ -262,6 +265,7 @@ const dictionaries = {
       zombiArtworkAlt: "Lyrics artwork for Зомбі",
       seekAria: "Seek playback position",
       resumeError: "Unable to resume playback after switching tracks.",
+      watchOfficialClip: "Watch official clip",
     },
     notFound: {
       title: "Page not found",
