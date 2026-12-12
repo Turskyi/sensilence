@@ -41,6 +41,9 @@ function getVideoUrl(title: string, band: string): string | null {
     if (title === "Зомбі") {
       return "https://www.youtube.com/watch?v=lJ2hAnzpEao";
     }
+    if (title === "ゾンビ") {
+      return "https://www.youtube.com/watch?v=YQMey1Dy8bE";
+    }
   }
   if (band === "ZIGMUND_AFRAID") {
     if (title.startsWith("Pleasure was mine")) {
