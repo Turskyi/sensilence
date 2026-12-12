@@ -246,9 +246,9 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 
       <section
         aria-labelledby="listen-band-title"
-        className="relative z-10 bg-black lg:h-[76svh]"
+        className="relative z-10 bg-black"
       >
-        <div className="relative lg:sticky lg:top-16 lg:flex lg:h-[calc(100svh_-_4rem)] lg:items-start">
+        <div className="relative flex items-center">
           <div className="relative grid w-full grid-cols-1 lg:grid-cols-3">
             <div className="relative aspect-[4/3]">
               <Image
