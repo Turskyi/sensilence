@@ -7,7 +7,7 @@ export default function OfficialVideos({ title }: OfficialVideosProps) {
     <section
       id="videos"
       aria-labelledby="official-videos-title"
-      className="relative z-10 -mt-[120svh] bg-black px-5 py-20 sm:px-8 lg:-mt-[100svh] lg:py-28"
+      className="relative z-10 mt-0 bg-black px-5 py-16 sm:-mt-[100svh] sm:px-8 lg:py-28"
     >
       <div className="mx-auto w-full max-w-7xl space-y-10">
         <h2
