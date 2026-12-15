@@ -7,6 +7,7 @@ export default function Navbar({ lang }: { lang: Locale }) {
   const navLinks = [
     { href: `/${lang}`, label: dict.nav.home },
     { href: `/${lang}/songs`, label: dict.nav.music },
+    { href: `/${lang}#photos`, label: dict.nav.photos },
     { href: `/${lang}#about`, label: dict.nav.about },
     { href: `/${lang}#contacts`, label: dict.nav.contact },
   ];

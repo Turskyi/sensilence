@@ -1,5 +1,6 @@
 import { buttonVariants } from "@/components/ui/button";
 import OfficialVideos from "@/components/OfficialVideos";
+import PhotoGallery from "@/components/PhotoGallery";
 import { getDictionary, isValidLocale, resolveLocale } from "@/lib/i18n";
 import { Metadata } from "next";
 import Image from "next/image";
@@ -23,10 +24,6 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   }
 
   const dict = getDictionary(lang);
-  const sectionCopy =
-    lang === "uk"
-      ? "Слухайте в оригіналі або караоке, читайте текст під час прослуховування."
-      : "Listen in original or karaoke version, read lyrics while you listen.";
 
   return (
     <main className="bg-black text-white">
@@ -245,58 +242,12 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       </section>
 
       <section
-        aria-labelledby="listen-band-title"
-        className="relative h-[200svh] bg-black"
+        id="photos"
+        aria-labelledby="photos-title"
+        className="relative h-[220svh] scroll-mt-24 bg-black"
       >
-        <div className="sticky top-0 z-0 flex h-[80svh] items-center overflow-hidden bg-black lg:h-[100svh]">
-          <div className="relative grid w-full grid-cols-1 lg:grid-cols-3">
-            <div className="relative aspect-[4/3]">
-              <Image
-                src="/images/band/band-walking-forest.jpg"
-                alt=""
-                fill
-                sizes="(min-width: 1024px) 33vw, 100vw"
-                className="object-cover object-center"
-              />
-            </div>
-            <div className="relative hidden aspect-[4/3] lg:block">
-              <Image
-                src="/images/band/live-keys-blue.jpg"
-                alt=""
-                fill
-                sizes="(min-width: 1024px) 33vw, 100vw"
-                loading="eager"
-                className="object-cover object-center"
-              />
-            </div>
-            <div className="relative hidden aspect-[4/3] lg:block">
-              <Image
-                src="/images/band/shooting.jpg"
-                alt=""
-                fill
-                sizes="(min-width: 1024px) 33vw, 100vw"
-                className="object-cover object-center"
-              />
-            </div>
-            <div className="absolute inset-0 bg-black/55" />
-            <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-4 px-5 text-center sm:px-8 lg:gap-5">
-              <h2
-                id="listen-band-title"
-                className="text-3xl font-bold sm:text-4xl lg:text-5xl"
-              >
-                {dict.home.listenCta}
-              </h2>
-              <p className="max-w-3xl leading-relaxed text-white/85">
-                {sectionCopy}
-              </p>
-              <Link
-                href={`/${lang}/songs`}
-                className={buttonVariants({ size: "lg" })}
-              >
-                {dict.home.listenCta} →
-              </Link>
-            </div>
-          </div>
+        <div className="sticky top-0 z-0 flex h-[80svh] items-center overflow-y-auto bg-black px-5 py-16 sm:px-8 lg:h-[100svh] lg:py-20">
+          <PhotoGallery title={dict.nav.photos} />
         </div>
       </section>
 
