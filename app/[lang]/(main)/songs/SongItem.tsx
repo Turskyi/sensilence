@@ -42,7 +42,7 @@ function getVideoUrl(title: string, band: string): string | null {
       return "https://www.youtube.com/watch?v=lJ2hAnzpEao";
     }
     if (title === "ゾンビ") {
-      return "https://www.youtube.com/watch?v=YQMey1Dy8bE";
+      return "https://www.youtube.com/watch?v=jxNKNaM9rsA";
     }
   }
   if (band === "ZIGMUND_AFRAID") {
