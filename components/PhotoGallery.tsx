@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useState, useCallback, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
 import { X, ChevronLeft, ChevronRight, Camera } from "lucide-react";
@@ -8,8 +8,16 @@ import type { Locale } from "@/lib/i18n";
 
 type PhotoGalleryProps = {
   lang: Locale;
-  title: string;
+  title?: string;
 };
+
+const emptySubscribe = () => () => {};
+const getSnapshot = () => true;
+const getServerSnapshot = () => false;
+
+function useIsMounted() {
+  return useSyncExternalStore(emptySubscribe, getSnapshot, getServerSnapshot);
+}
 
 const getPhotos = (lang: Locale) => [
   {
@@ -20,7 +28,8 @@ const getPhotos = (lang: Locale) => [
   {
     src: "/images/band/band-live-outside.jpg",
     alt: "Відчуття.Тиші — Band live outside",
-    caption: lang === "uk" ? "Виступ під відкритим небом" : "Outdoor live performance",
+    caption:
+      lang === "uk" ? "Виступ під відкритим небом" : "Outdoor live performance",
   },
   {
     src: "/images/band/band-studio-dark.jpg",
@@ -35,7 +44,10 @@ const getPhotos = (lang: Locale) => [
   {
     src: "/images/band/dima-vt.jpg",
     alt: "Відчуття.Тиші — Dima vt",
-    caption: lang === "uk" ? "Дмитро Турський (клавішні)" : "Dmytro Turskyi (keyboards)",
+    caption:
+      lang === "uk"
+        ? "Дмитро Турський (клавішні)"
+        : "Dmytro Turskyi (keyboards)",
   },
   {
     src: "/images/band/live.jpg",
@@ -45,12 +57,18 @@ const getPhotos = (lang: Locale) => [
   {
     src: "/images/band/live-keys-blue.jpg",
     alt: "Відчуття.Тиші — Live keys blue lighting",
-    caption: lang === "uk" ? "Клавішні наживо у синьому світлі" : "Live keyboards under blue lights",
+    caption:
+      lang === "uk"
+        ? "Клавішні наживо у синьому світлі"
+        : "Live keyboards under blue lights",
   },
   {
     src: "/images/band/shooting.jpg",
     alt: "Відчуття.Тиші — Photoshoot",
-    caption: lang === "uk" ? "Зйомки кліпу та фотосесія" : "Music video shoot & photoshoot",
+    caption:
+      lang === "uk"
+        ? "Зйомки кліпу та фотосесія"
+        : "Music video shoot & photoshoot",
   },
   {
     src: "/images/band/band-lineup-outside.jpg",
@@ -59,14 +77,10 @@ const getPhotos = (lang: Locale) => [
   },
 ];
 
-export default function PhotoGallery({ lang, title }: PhotoGalleryProps) {
+export default function PhotoGallery({ lang }: PhotoGalleryProps) {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const [activeDeckIndex, setActiveDeckIndex] = useState(0);
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  const mounted = useIsMounted();
 
   const photos = getPhotos(lang);
 
@@ -75,13 +89,13 @@ export default function PhotoGallery({ lang, title }: PhotoGalleryProps) {
 
   const prevPhoto = useCallback(() => {
     setSelectedIndex((prev) =>
-      prev !== null ? (prev - 1 + photos.length) % photos.length : null
+      prev !== null ? (prev - 1 + photos.length) % photos.length : null,
     );
   }, [photos.length]);
 
   const nextPhoto = useCallback(() => {
     setSelectedIndex((prev) =>
-      prev !== null ? (prev + 1) % photos.length : null
+      prev !== null ? (prev + 1) % photos.length : null,
     );
   }, [photos.length]);
 
@@ -96,24 +110,21 @@ export default function PhotoGallery({ lang, title }: PhotoGalleryProps) {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [selectedIndex, closeLightbox, prevPhoto, nextPhoto]);
 
-  return (
-    <div className="mx-auto w-full max-w-7xl space-y-6 sm:space-y-8">
-      {/* Gallery Header */}
-      <div className="flex flex-col gap-3 border-b border-white/10 pb-5 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <div className="mb-1 flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-white/60">
-            <Camera className="size-4 text-white/80" />
-            <span>{lang === "uk" ? "Фотоархів" : "Photo Archive"}</span>
-          </div>
-          <h2
-            id="photos-title"
-            className="text-3xl font-extrabold tracking-wider uppercase text-white sm:text-4xl lg:text-5xl"
-          >
-            {title}
-          </h2>
-        </div>
+  const archiveTitle = lang === "uk" ? "Фотоархів" : "Photo Archive";
 
-        <p className="max-w-xs text-sm text-white/60">
+  return (
+    <div className="mx-auto w-full max-w-7xl space-y-4 sm:space-y-6">
+      {/* Gallery Header */}
+      <div className="flex flex-col gap-2 border-b border-white/10 pb-3 sm:flex-row sm:items-end sm:justify-between">
+        <h2
+          id="photos-title"
+          className="flex items-center gap-2.5 text-2xl font-extrabold tracking-wider text-white uppercase sm:text-3xl"
+        >
+          <Camera className="size-6 shrink-0 text-white/80" />
+          <span>{archiveTitle}</span>
+        </h2>
+
+        <p className="max-w-xs text-xs text-white/60 sm:text-sm">
           {lang === "uk"
             ? "Натисніть на фото для перегляду у повному розмірі."
             : "Click any photo to view in full size."}
@@ -121,8 +132,8 @@ export default function PhotoGallery({ lang, title }: PhotoGalleryProps) {
       </div>
 
       {/* MOBILE VIEW: Interactive Deck of Cards Stack (< 640px) */}
-      <div className="flex sm:hidden flex-col items-center w-full py-1 space-y-4">
-        <div className="relative w-full max-w-[270px] aspect-[3/4] flex items-center justify-center">
+      <div className="flex w-full flex-col items-center space-y-3 py-1 sm:hidden">
+        <div className="relative flex aspect-3/4 w-full max-w-65 items-center justify-center">
           {photos.map((photo, index) => {
             const total = photos.length;
             const rawOffset = index - activeDeckIndex;
@@ -133,7 +144,7 @@ export default function PhotoGallery({ lang, title }: PhotoGalleryProps) {
             const isTop = offset === 0;
             const rotations = [0, 5, -5, 8];
             const rotation = rotations[offset] || 0;
-            const translateY = offset * 14;
+            const translateY = offset * 12;
             const scale = 1 - offset * 0.04;
             const zIndex = total - offset;
 
@@ -153,11 +164,11 @@ export default function PhotoGallery({ lang, title }: PhotoGalleryProps) {
                 }}
                 className={`absolute inset-0 cursor-pointer overflow-hidden rounded-2xl border border-white/20 bg-zinc-950 p-2 shadow-2xl transition-all duration-500 ease-out ${
                   isTop
-                    ? "ring-2 ring-white/30 shadow-[0_10px_35px_rgba(0,0,0,0.8)]"
+                    ? "shadow-[0_10px_35px_rgba(0,0,0,0.8)] ring-2 ring-white/30"
                     : "opacity-90"
                 }`}
               >
-                <div className="relative h-full w-full overflow-hidden rounded-xl bg-black flex items-center justify-center">
+                <div className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-xl bg-black">
                   <Image
                     src={photo.src}
                     alt={photo.alt}
@@ -166,11 +177,11 @@ export default function PhotoGallery({ lang, title }: PhotoGalleryProps) {
                     className="h-full w-full object-contain"
                   />
                   {isTop && (
-                    <div className="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/95 via-black/60 to-transparent flex items-center justify-between">
-                      <span className="text-xs font-semibold text-white/90 truncate max-w-[190px]">
+                    <div className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-linear-to-t from-black/95 via-black/60 to-transparent p-3">
+                      <span className="max-w-45 truncate text-xs font-semibold text-white/90">
                         {photo.caption}
                       </span>
-                      <span className="text-[10px] uppercase font-bold tracking-wider text-white bg-white/20 px-2 py-0.5 rounded-full backdrop-blur-md shrink-0">
+                      <span className="shrink-0 rounded-full bg-white/20 px-2 py-0.5 text-[10px] font-bold tracking-wider text-white uppercase backdrop-blur-md">
                         {lang === "uk" ? "Відкрити" : "View"}
                       </span>
                     </div>
@@ -182,12 +193,14 @@ export default function PhotoGallery({ lang, title }: PhotoGalleryProps) {
         </div>
 
         {/* Deck Controls */}
-        <div className="flex items-center justify-between w-full max-w-[270px] px-2 pt-1">
+        <div className="flex w-full max-w-65 items-center justify-between px-2 pt-1">
           <button
             onClick={() =>
-              setActiveDeckIndex((prev) => (prev - 1 + photos.length) % photos.length)
+              setActiveDeckIndex(
+                (prev) => (prev - 1 + photos.length) % photos.length,
+              )
             }
-            className="rounded-full border border-white/25 bg-white/10 p-2.5 text-white transition-all hover:bg-white/25 active:scale-95"
+            className="rounded-full border border-white/25 bg-white/10 p-2 text-white transition-all hover:bg-white/25 active:scale-95"
             aria-label={lang === "uk" ? "Попереднє фото" : "Previous photo"}
           >
             <ChevronLeft className="size-5" />
@@ -201,7 +214,7 @@ export default function PhotoGallery({ lang, title }: PhotoGalleryProps) {
             onClick={() =>
               setActiveDeckIndex((prev) => (prev + 1) % photos.length)
             }
-            className="rounded-full border border-white/25 bg-white/10 p-2.5 text-white transition-all hover:bg-white/25 active:scale-95"
+            className="rounded-full border border-white/25 bg-white/10 p-2 text-white transition-all hover:bg-white/25 active:scale-95"
             aria-label={lang === "uk" ? "Наступне фото" : "Next photo"}
           >
             <ChevronRight className="size-5" />
@@ -209,25 +222,24 @@ export default function PhotoGallery({ lang, title }: PhotoGalleryProps) {
         </div>
       </div>
 
-      {/* DESKTOP VIEW: Full Masonry Grid Layout (>= 640px) */}
-      <div className="hidden sm:block columns-2 lg:columns-3 gap-5 space-y-5">
+      {/* DESKTOP VIEW: 3x3 Grid Layout (>= 640px) */}
+      <div className="hidden grid-cols-3 gap-3.5 sm:grid sm:gap-4 lg:gap-5">
         {photos.map((photo, index) => (
           <div
             key={photo.src}
             onClick={() => openLightbox(index)}
-            className="group relative break-inside-avoid cursor-pointer overflow-hidden rounded-2xl border border-white/15 bg-zinc-950/80 p-2.5 shadow-2xl transition-all duration-500 hover:-translate-y-1 hover:border-white/40 hover:shadow-[0_0_30px_rgba(255,255,255,0.12)]"
+            className="group relative cursor-pointer overflow-hidden rounded-2xl border border-white/15 bg-zinc-950/80 p-2 shadow-xl transition-all duration-300 hover:-translate-y-1 hover:border-white/40 hover:shadow-[0_0_25px_rgba(255,255,255,0.12)]"
           >
-            <div className="relative flex w-full items-center justify-center overflow-hidden rounded-xl bg-black">
+            <div className="relative aspect-4/3 w-full overflow-hidden rounded-xl bg-black">
               <Image
                 src={photo.src}
                 alt={photo.alt}
-                width={1200}
-                height={900}
+                fill
                 sizes="(min-width: 1024px) 33vw, 50vw"
-                className="h-auto w-full object-contain transition-transform duration-700 ease-out group-hover:scale-105"
+                className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
               />
-              <div className="absolute inset-0 flex items-end p-4 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                <span className="rounded-full border border-white/20 bg-black/70 px-3 py-1.5 text-xs font-medium tracking-wide text-white/95 backdrop-blur-md">
+              <div className="absolute inset-0 flex items-end bg-linear-to-t from-black/80 via-transparent to-transparent p-3 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                <span className="max-w-full truncate rounded-full border border-white/20 bg-black/70 px-2.5 py-1 text-[11px] font-medium tracking-wide text-white/95 backdrop-blur-md">
                   {photo.caption}
                 </span>
               </div>
@@ -243,28 +255,30 @@ export default function PhotoGallery({ lang, title }: PhotoGalleryProps) {
           <div
             role="dialog"
             aria-modal="true"
-            className="fixed inset-0 z-[9999] flex flex-col items-center justify-between bg-black/98 p-4 sm:p-6 backdrop-blur-2xl text-white select-none"
+            className="fixed inset-0 z-9999 flex flex-col items-center justify-between bg-black/98 p-4 text-white backdrop-blur-2xl select-none sm:p-6"
             onClick={closeLightbox}
           >
             {/* Top Control Bar */}
             <div
-              className="w-full flex items-center justify-between gap-4 z-[10000] px-2 py-2 sm:px-4"
+              className="z-10000 flex w-full items-center justify-between gap-4 px-2 py-2 sm:px-4"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="flex items-center gap-3">
-                <span className="text-xs sm:text-sm font-semibold tracking-wider text-white/80 uppercase">
-                  {title}
+                <span className="text-xs font-semibold tracking-wider text-white/80 uppercase sm:text-sm">
+                  {archiveTitle}
                 </span>
                 <span className="text-white/30">•</span>
-                <span className="text-xs sm:text-sm font-medium text-white/70">
+                <span className="text-xs font-medium text-white/70 sm:text-sm">
                   {selectedIndex + 1} / {photos.length}
                 </span>
               </div>
 
               <button
                 onClick={closeLightbox}
-                className="flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-4 py-2 text-xs sm:text-sm font-semibold text-white shadow-2xl transition-all hover:bg-white/25 hover:scale-105 focus:outline-none focus:ring-2 focus:ring-white"
-                aria-label={lang === "uk" ? "Закрити фото" : "Close photo modal"}
+                className="flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-4 py-2 text-xs font-semibold text-white shadow-2xl transition-all hover:scale-105 hover:bg-white/25 focus:ring-2 focus:ring-white focus:outline-none sm:text-sm"
+                aria-label={
+                  lang === "uk" ? "Закрити фото" : "Close photo modal"
+                }
               >
                 <span>{lang === "uk" ? "Закрити" : "Close"}</span>
                 <X className="size-4 sm:size-5" />
@@ -277,7 +291,7 @@ export default function PhotoGallery({ lang, title }: PhotoGalleryProps) {
                 e.stopPropagation();
                 prevPhoto();
               }}
-              className="fixed left-3 sm:left-8 top-1/2 z-[10000] -translate-y-1/2 rounded-full border border-white/25 bg-black/80 p-3 text-white shadow-2xl transition-all hover:bg-white/20 hover:scale-110 focus:outline-none"
+              className="fixed top-1/2 left-3 z-10000 -translate-y-1/2 rounded-full border border-white/25 bg-black/80 p-3 text-white shadow-2xl transition-all hover:scale-110 hover:bg-white/20 focus:outline-none sm:left-8"
               aria-label={lang === "uk" ? "Попереднє фото" : "Previous photo"}
             >
               <ChevronLeft className="size-6" />
@@ -289,7 +303,7 @@ export default function PhotoGallery({ lang, title }: PhotoGalleryProps) {
                 e.stopPropagation();
                 nextPhoto();
               }}
-              className="fixed right-3 sm:right-8 top-1/2 z-[10000] -translate-y-1/2 rounded-full border border-white/25 bg-black/80 p-3 text-white shadow-2xl transition-all hover:bg-white/20 hover:scale-110 focus:outline-none"
+              className="fixed top-1/2 right-3 z-10000 -translate-y-1/2 rounded-full border border-white/25 bg-black/80 p-3 text-white shadow-2xl transition-all hover:scale-110 hover:bg-white/20 focus:outline-none sm:right-8"
               aria-label={lang === "uk" ? "Наступне фото" : "Next photo"}
             >
               <ChevronRight className="size-6" />
@@ -297,25 +311,25 @@ export default function PhotoGallery({ lang, title }: PhotoGalleryProps) {
 
             {/* Center Image Viewport */}
             <div
-              className="relative my-auto flex flex-col items-center justify-center max-h-[82vh] max-w-[92vw]"
+              className="relative my-auto flex max-h-[82vh] max-w-[92vw] flex-col items-center justify-center"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="relative overflow-hidden rounded-2xl border border-white/20 bg-black p-2 shadow-2xl max-h-[75vh] max-w-[88vw]">
+              <div className="relative max-h-[75vh] max-w-[88vw] overflow-hidden rounded-2xl border border-white/20 bg-black p-2 shadow-2xl">
                 <Image
                   src={photos[selectedIndex].src}
                   alt={photos[selectedIndex].alt}
                   width={1600}
                   height={1200}
-                  className="h-auto max-h-[70vh] w-auto max-w-[85vw] object-contain rounded-xl"
+                  className="h-auto max-h-[70vh] w-auto max-w-[85vw] rounded-xl object-contain"
                   priority
                 />
               </div>
-              <div className="mt-3 text-center text-xs sm:text-sm font-medium text-white/80 bg-white/10 backdrop-blur-md px-4 py-1.5 rounded-full border border-white/15">
+              <div className="mt-3 rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-center text-xs font-medium text-white/80 backdrop-blur-md sm:text-sm">
                 {photos[selectedIndex].caption}
               </div>
             </div>
           </div>,
-          document.body
+          document.body,
         )}
     </div>
   );
