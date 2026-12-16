@@ -13,7 +13,9 @@ export const PRIVACY_LAST_UPDATED = {
 
 export const SITE_URL = "https://sensilence.vercel.app";
 
-export function isValidLocale(value: string | undefined | null): value is Locale {
+export function isValidLocale(
+  value: string | undefined | null,
+): value is Locale {
   return value === "uk" || value === "en";
 }
 
@@ -119,11 +121,13 @@ const dictionaries = {
         },
         iosApp: {
           title: "Мобільний додаток для iOS",
-          content: "Мобільний додаток «Відчуття.Тиші» для iOS не збирає жодних персональних даних користувачів і не використовує трекінг (NSPrivacyTracking = false, збір даних відсутній).",
+          content:
+            "Мобільний додаток «Відчуття.Тиші» для iOS не збирає жодних персональних даних користувачів і не використовує трекінг (NSPrivacyTracking = false, збір даних відсутній).",
         },
         contact: {
           title: "Контакти",
-          content: "Якщо у вас виникли запитання щодо цієї Політики конфіденційності, будь ласка, звертайтеся за електронною адресою: dmytro@turskyi.com.",
+          content:
+            "Якщо у вас виникли запитання щодо цієї Політики конфіденційності, будь ласка, звертайтеся за електронною адресою: dmytro@turskyi.com.",
         },
       },
     },
@@ -136,7 +140,7 @@ const dictionaries = {
     home: {
       subtitle: "Український гурт із Запоріжжя. Пісні, тексти та караоке.",
       listenCta: "Слухати пісні",
-      officialVideos: "Офіційні кліпи",
+      officialVideos: "Кліпи",
     },
     songsPage: {
       heading: "Пісні",
@@ -168,7 +172,7 @@ const dictionaries = {
       seekAria: "Позиція відтворення",
       resumeError:
         "Не вдалося відновити відтворення після перемикання доріжки.",
-      watchOfficialClip: "Дивитись офіційний кліп",
+      watchOfficialClip: "Дивитись кліп",
     },
     notFound: {
       title: "Сторінку не знайдено",
@@ -217,11 +221,13 @@ const dictionaries = {
         },
         iosApp: {
           title: "iOS Mobile Application",
-          content: "The «Відчуття.Тиші» iOS mobile application does not collect any personal user data and does not track users (NSPrivacyTracking = false, no data collected).",
+          content:
+            "The «Відчуття.Тиші» iOS mobile application does not collect any personal user data and does not track users (NSPrivacyTracking = false, no data collected).",
         },
         contact: {
           title: "Contact Us",
-          content: "If you have any questions regarding this Privacy Policy, please contact us at: dmytro@turskyi.com.",
+          content:
+            "If you have any questions regarding this Privacy Policy, please contact us at: dmytro@turskyi.com.",
         },
       },
     },
@@ -234,7 +240,7 @@ const dictionaries = {
     home: {
       subtitle: "Ukrainian band from Zaporizhzhia. Songs, lyrics and karaoke.",
       listenCta: "Listen to songs",
-      officialVideos: "Official Videos",
+      officialVideos: "Videos",
     },
     songsPage: {
       heading: "Songs",
@@ -265,7 +271,7 @@ const dictionaries = {
       zombiArtworkAlt: "Lyrics artwork for Зомбі",
       seekAria: "Seek playback position",
       resumeError: "Unable to resume playback after switching tracks.",
-      watchOfficialClip: "Watch official clip",
+      watchOfficialClip: "Watch clip",
     },
     notFound: {
       title: "Page not found",

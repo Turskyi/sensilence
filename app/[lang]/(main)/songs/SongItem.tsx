@@ -1,18 +1,20 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
-import {
-  Dialog,
-  DialogContent,
-  DialogTitle,
-} from "@/components/ui/dialog";
-import {
-  type Locale,
-  getDictionary,
-  getLocalizedSongTitle,
-} from "@/lib/i18n";
+import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
+import { type Locale, getDictionary, getLocalizedSongTitle } from "@/lib/i18n";
 import type { Song } from "@prisma/client";
-import { Maximize2, Mic, Minus, Music, Pause, Play, Plus, Video, X } from "lucide-react";
+import {
+  Maximize2,
+  Mic,
+  Minus,
+  Music,
+  Pause,
+  Play,
+  Plus,
+  Video,
+  X,
+} from "lucide-react";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
@@ -27,7 +29,9 @@ const MAX_LYRICS_FONT_SIZE = 36;
 const LYRICS_FONT_SIZE_STEP = 2;
 
 function formatTime(seconds: number) {
-  const totalSeconds = Number.isFinite(seconds) ? Math.max(0, Math.floor(seconds)) : 0;
+  const totalSeconds = Number.isFinite(seconds)
+    ? Math.max(0, Math.floor(seconds))
+    : 0;
   const minutes = Math.floor(totalSeconds / 60);
   const remainingSeconds = String(totalSeconds % 60).padStart(2, "0");
   return `${minutes}:${remainingSeconds}`;
@@ -59,7 +63,9 @@ export default function SongItem({ song, lang }: SongItemProps) {
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
-  const [activeTrack, setActiveTrack] = useState<"original" | "karaoke">("original");
+  const [activeTrack, setActiveTrack] = useState<"original" | "karaoke">(
+    "original",
+  );
   const [isLyricsExpanded, setIsLyricsExpanded] = useState(false);
   const [isFullscreenOpen, setIsFullscreenOpen] = useState(false);
   const [lyricsFontSize, setLyricsFontSize] = useState(22);
@@ -150,7 +156,8 @@ export default function SongItem({ song, lang }: SongItemProps) {
     const position =
       pendingSwitch?.position ?? audio?.currentTime ?? playbackPosition;
     const wasPlaying =
-      pendingSwitch?.resumePlayback ?? (audio ? !audio.paused && !audio.ended : isPlaying);
+      pendingSwitch?.resumePlayback ??
+      (audio ? !audio.paused && !audio.ended : isPlaying);
 
     pendingTrackSwitchRef.current = {
       position,
@@ -212,7 +219,7 @@ export default function SongItem({ song, lang }: SongItemProps) {
       </div>
 
       {hasBothTracks && (
-        <div className="grid grid-cols-2 gap-1 rounded-md bg-muted/60 p-1">
+        <div className="bg-muted/60 grid grid-cols-2 gap-1 rounded-md p-1">
           <button
             type="button"
             onClick={() => switchTrack("original")}
@@ -249,7 +256,9 @@ export default function SongItem({ song, lang }: SongItemProps) {
               const audio = event.currentTarget;
               if (audio !== audioRef.current) return;
 
-              const audioDuration = Number.isFinite(audio.duration) ? audio.duration : 0;
+              const audioDuration = Number.isFinite(audio.duration)
+                ? audio.duration
+                : 0;
               setDuration(audioDuration);
               const pendingSwitch = pendingTrackSwitchRef.current;
               if (!pendingSwitch) {
@@ -266,7 +275,8 @@ export default function SongItem({ song, lang }: SongItemProps) {
               pendingTrackSwitchRef.current = null;
 
               if (pendingSwitch.resumePlayback) {
-                void audio.play()
+                void audio
+                  .play()
                   .then(() => setIsPlaying(true))
                   .catch(() => {
                     setIsPlaying(false);
@@ -278,7 +288,9 @@ export default function SongItem({ song, lang }: SongItemProps) {
               const audioDuration = event.currentTarget.duration;
               setDuration(Number.isFinite(audioDuration) ? audioDuration : 0);
             }}
-            onTimeUpdate={(event) => setPlaybackPosition(event.currentTarget.currentTime)}
+            onTimeUpdate={(event) =>
+              setPlaybackPosition(event.currentTarget.currentTime)
+            }
             onEnded={(event) => {
               setIsPlaying(false);
               setPlaybackPosition(event.currentTarget.currentTime);
@@ -335,8 +347,10 @@ export default function SongItem({ song, lang }: SongItemProps) {
           {isLyricsExpanded && (
             <pre
               id={`lyrics-${song.id}`}
-              className="bg-muted/50 whitespace-pre-wrap break-words rounded-md p-3 font-sans text-sm leading-relaxed"
-            >{song.lyrics}</pre>
+              className="bg-muted/50 rounded-md p-3 font-sans text-sm leading-relaxed wrap-break-word whitespace-pre-wrap"
+            >
+              {song.lyrics}
+            </pre>
           )}
           <Dialog
             open={isFullscreenOpen}
@@ -395,7 +409,9 @@ export default function SongItem({ song, lang }: SongItemProps) {
                     <Button
                       type="button"
                       size="sm"
-                      variant={activeTrack === "original" ? "secondary" : "outline"}
+                      variant={
+                        activeTrack === "original" ? "secondary" : "outline"
+                      }
                       aria-pressed={activeTrack === "original"}
                       onClick={() => switchTrack("original")}
                     >
@@ -404,7 +420,9 @@ export default function SongItem({ song, lang }: SongItemProps) {
                     <Button
                       type="button"
                       size="sm"
-                      variant={activeTrack === "karaoke" ? "secondary" : "outline"}
+                      variant={
+                        activeTrack === "karaoke" ? "secondary" : "outline"
+                      }
                       aria-pressed={activeTrack === "karaoke"}
                       onClick={() => switchTrack("karaoke")}
                     >
@@ -452,7 +470,10 @@ export default function SongItem({ song, lang }: SongItemProps) {
                       disabled={lyricsFontSize <= MIN_LYRICS_FONT_SIZE}
                       onClick={() =>
                         setLyricsFontSize((size) =>
-                          Math.max(MIN_LYRICS_FONT_SIZE, size - LYRICS_FONT_SIZE_STEP),
+                          Math.max(
+                            MIN_LYRICS_FONT_SIZE,
+                            size - LYRICS_FONT_SIZE_STEP,
+                          ),
                         )
                       }
                     >
@@ -469,7 +490,10 @@ export default function SongItem({ song, lang }: SongItemProps) {
                       disabled={lyricsFontSize >= MAX_LYRICS_FONT_SIZE}
                       onClick={() =>
                         setLyricsFontSize((size) =>
-                          Math.min(MAX_LYRICS_FONT_SIZE, size + LYRICS_FONT_SIZE_STEP),
+                          Math.min(
+                            MAX_LYRICS_FONT_SIZE,
+                            size + LYRICS_FONT_SIZE_STEP,
+                          ),
                         )
                       }
                     >
@@ -492,15 +516,19 @@ export default function SongItem({ song, lang }: SongItemProps) {
               ) : (
                 <div className="min-h-0 flex-1 overflow-y-auto px-6 py-5">
                   <pre
-                    className="whitespace-pre-wrap break-words font-sans leading-relaxed"
+                    className="font-sans leading-relaxed wrap-break-word whitespace-pre-wrap"
                     style={{ fontSize: `${lyricsFontSize}px` }}
-                  >{song.lyrics}</pre>
+                  >
+                    {song.lyrics}
+                  </pre>
                 </div>
               )}
 
               <div
-                className="space-y-2 border-t bg-background px-4 pt-3"
-                style={{ paddingBottom: "max(1rem, env(safe-area-inset-bottom))" }}
+                className="bg-background space-y-2 border-t px-4 pt-3"
+                style={{
+                  paddingBottom: "max(1rem, env(safe-area-inset-bottom))",
+                }}
               >
                 <p className="text-muted-foreground truncate text-center text-sm">
                   {activeTrack === "karaoke"
@@ -519,7 +547,9 @@ export default function SongItem({ song, lang }: SongItemProps) {
                       max={duration > 0 ? duration : 1}
                       step={0.1}
                       value={Math.min(playbackPosition, duration)}
-                      onChange={(event) => seekTo(Number(event.currentTarget.value))}
+                      onChange={(event) =>
+                        seekTo(Number(event.currentTarget.value))
+                      }
                       disabled={duration <= 0}
                       aria-label={dict.songItem.seekAria}
                       className="accent-primary h-2 w-full cursor-pointer disabled:cursor-not-allowed disabled:opacity-50"
@@ -538,7 +568,8 @@ export default function SongItem({ song, lang }: SongItemProps) {
                     >
                       {isPlaying ? (
                         <>
-                          <Pause className="mr-2 size-4" /> {dict.songItem.pause}
+                          <Pause className="mr-2 size-4" />{" "}
+                          {dict.songItem.pause}
                         </>
                       ) : (
                         <>
@@ -564,7 +595,7 @@ export default function SongItem({ song, lang }: SongItemProps) {
             href={videoUrl}
             target="_blank"
             rel="noreferrer"
-            className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1.5 text-xs font-medium transition-colors underline underline-offset-2"
+            className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1.5 text-xs font-medium underline underline-offset-2 transition-colors"
           >
             <Video className="size-3.5" />
             {dict.songItem.watchOfficialClip}

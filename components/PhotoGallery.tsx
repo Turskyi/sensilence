@@ -23,7 +23,7 @@ const getPhotos = (lang: Locale) => [
   {
     src: "/images/band/vt.jpg",
     alt: "Відчуття.Тиші — vt",
-    caption: lang === "uk" ? "Офіційне фото гурту" : "Official band photo",
+    caption: lang === "uk" ? "Фото гурту" : "Band photo",
   },
   {
     src: "/images/band/band-live-outside.jpg",
