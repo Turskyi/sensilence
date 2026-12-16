@@ -244,9 +244,9 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       <section
         id="photos"
         aria-labelledby="photos-title"
-        className="relative bg-black sm:h-[220svh] scroll-mt-24"
+        className="relative h-[180svh] sm:h-[220svh] scroll-mt-24 bg-black"
       >
-        <div className="relative bg-black px-4 py-16 sm:sticky sm:top-0 sm:z-0 sm:flex sm:h-[100svh] sm:items-center sm:overflow-y-auto sm:px-8 sm:py-20">
+        <div className="sticky top-0 z-0 flex h-[100svh] items-center justify-center overflow-hidden bg-black px-4 py-4 sm:px-8 sm:py-16">
           <PhotoGallery lang={lang} title={dict.nav.photos} />
         </div>
       </section>

@@ -121,8 +121,8 @@ export default function PhotoGallery({ lang, title }: PhotoGalleryProps) {
       </div>
 
       {/* MOBILE VIEW: Interactive Deck of Cards Stack (< 640px) */}
-      <div className="flex sm:hidden flex-col items-center w-full py-4 space-y-6">
-        <div className="relative w-full max-w-[320px] aspect-[3/4] flex items-center justify-center">
+      <div className="flex sm:hidden flex-col items-center w-full py-1 space-y-4">
+        <div className="relative w-full max-w-[270px] aspect-[3/4] flex items-center justify-center">
           {photos.map((photo, index) => {
             const total = photos.length;
             const rawOffset = index - activeDeckIndex;
@@ -182,7 +182,7 @@ export default function PhotoGallery({ lang, title }: PhotoGalleryProps) {
         </div>
 
         {/* Deck Controls */}
-        <div className="flex items-center justify-between w-full max-w-[320px] px-2 pt-2">
+        <div className="flex items-center justify-between w-full max-w-[270px] px-2 pt-1">
           <button
             onClick={() =>
               setActiveDeckIndex((prev) => (prev - 1 + photos.length) % photos.length)
