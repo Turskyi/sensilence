@@ -113,7 +113,7 @@ export default function PhotoGallery({ lang }: PhotoGalleryProps) {
   const archiveTitle = lang === "uk" ? "Фотоархів" : "Photo Archive";
 
   return (
-    <div className="mx-auto w-full max-w-7xl space-y-4 sm:space-y-6">
+    <div className="mx-auto w-full max-w-7xl space-y-4 sm:space-y-6 pb-12 sm:pb-16 lg:pb-20">
       {/* Gallery Header */}
       <div className="flex flex-col gap-2 border-b border-white/10 pb-3 sm:flex-row sm:items-end sm:justify-between">
         <h2
