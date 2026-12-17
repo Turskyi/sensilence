@@ -48,6 +48,7 @@ export async function generateMetadata({
     description: dict.meta.description,
     keywords: [
       "Відчуття.Тиші",
+      "Відчуття Тиші",
       "Sense.Of.Silence",
       "Zigmund Afraid",
       "Ukrainian rock band",
@@ -100,7 +101,37 @@ export default async function RootLayout({
       suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <GoogleTagManager gtmId="GTM-WPJHTRTZ" />
+      <head>
+        <GoogleTagManager gtmId="GTM-WPJHTRTZ" />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "MusicGroup",
+              "name": "Відчуття.Тиші",
+              "alternateName": [
+                "Відчуття Тиші",
+                "Sense.Of.Silence",
+                "Zigmund Afraid",
+              ],
+              "genre": ["Rock", "Post-Punk", "Alternative Rock"],
+              "foundingDate": "2004-09-10",
+              "foundingLocation": {
+                "@type": "Place",
+                "name": "Zaporizhzhia, Ukraine",
+              },
+              "url": "https://sensilence.turskyi.com",
+              "sameAs": [
+                "https://uk.wikipedia.org/wiki/Відчуття.Тиші",
+                "https://github.com/Turskyi/sensilence",
+                "https://www.facebook.com/sensilence",
+                "https://www.instagram.com/sensilence/",
+              ],
+            }),
+          }}
+        />
+      </head>
       <body className="flex min-h-full flex-col bg-background text-foreground">
         <ThemeProvider
           attribute="class"
