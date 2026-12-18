@@ -16,7 +16,7 @@ const geistMono = Geist_Mono({
 const dict = getDictionary(DEFAULT_LOCALE);
 
 export const metadata: Metadata = {
-  title: `404 — ${dict.meta.siteName}`,
+  title: `404 | ${dict.meta.siteName}`,
   description: dict.notFound.description,
 };
 

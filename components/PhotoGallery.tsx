@@ -22,28 +22,28 @@ function useIsMounted() {
 const getPhotos = (lang: Locale) => [
   {
     src: "/images/band/vt.jpg",
-    alt: "Відчуття.Тиші — vt",
+    alt: "Відчуття.Тиші - vt",
     caption: lang === "uk" ? "Фото гурту" : "Band photo",
   },
   {
     src: "/images/band/band-live-outside.jpg",
-    alt: "Відчуття.Тиші — Band live outside",
+    alt: "Відчуття.Тиші - Band live outside",
     caption:
       lang === "uk" ? "Виступ під відкритим небом" : "Outdoor live performance",
   },
   {
     src: "/images/band/band-studio-dark.jpg",
-    alt: "Відчуття.Тиші — Band in dark studio",
+    alt: "Відчуття.Тиші - Band in dark studio",
     caption: lang === "uk" ? "Студійна фотосесія" : "Dark studio photoshoot",
   },
   {
     src: "/images/band/band-walking-forest.jpg",
-    alt: "Відчуття.Тиші — Band walking in forest",
+    alt: "Відчуття.Тиші - Band walking in forest",
     caption: lang === "uk" ? "Прогулянка у лісі" : "Walking in the forest",
   },
   {
     src: "/images/band/dima-vt.jpg",
-    alt: "Відчуття.Тиші — Dima vt",
+    alt: "Відчуття.Тиші - Dima vt",
     caption:
       lang === "uk"
         ? "Дмитро Турський (клавішні)"
@@ -51,12 +51,12 @@ const getPhotos = (lang: Locale) => [
   },
   {
     src: "/images/band/live.jpg",
-    alt: "Відчуття.Тиші — Live performance",
+    alt: "Відчуття.Тиші - Live performance",
     caption: lang === "uk" ? "Концертний виступ" : "Live concert performance",
   },
   {
     src: "/images/band/live-keys-blue.jpg",
-    alt: "Відчуття.Тиші — Live keys blue lighting",
+    alt: "Відчуття.Тиші - Live keys blue lighting",
     caption:
       lang === "uk"
         ? "Клавішні наживо у синьому світлі"
@@ -64,7 +64,7 @@ const getPhotos = (lang: Locale) => [
   },
   {
     src: "/images/band/shooting.jpg",
-    alt: "Відчуття.Тиші — Photoshoot",
+    alt: "Відчуття.Тиші - Photoshoot",
     caption:
       lang === "uk"
         ? "Зйомки кліпу та фотосесія"
@@ -72,7 +72,7 @@ const getPhotos = (lang: Locale) => [
   },
   {
     src: "/images/band/band-lineup-outside.jpg",
-    alt: "Відчуття.Тиші — Band lineup outside",
+    alt: "Відчуття.Тиші - Band lineup outside",
     caption: lang === "uk" ? "Склад гурту на природі" : "Band lineup outdoors",
   },
 ];

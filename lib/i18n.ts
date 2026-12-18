@@ -84,7 +84,7 @@ const dictionaries = {
     meta: {
       siteName: "Відчуття.Тиші",
       titleTemplate: "%s | Відчуття.Тиші",
-      homeTitle: "Відчуття.Тиші — Sense.Of.Silence",
+      homeTitle: "Відчуття.Тиші | Sense.Of.Silence",
       songsTitle: "Пісні",
       description:
         "«Відчуття.Тиші» (Sense.Of.Silence) та Zigmund Afraid. Український рок-гурт, створений 10 вересня 2004 року в Запоріжжі. Слухайте всі пісні онлайн.",
@@ -144,7 +144,7 @@ const dictionaries = {
     },
     songsPage: {
       heading: "Пісні",
-      subtitle: "Відчуття.Тиші — Sense.Of.Silence",
+      subtitle: "Відчуття.Тиші | Sense.Of.Silence",
       empty: "Пісень ще немає. Запустіть seed після `npx prisma db push`.",
     },
     songItem: {
@@ -184,7 +184,7 @@ const dictionaries = {
     meta: {
       siteName: "Відчуття.Тиші",
       titleTemplate: "%s | Відчуття.Тиші",
-      homeTitle: "Відчуття.Тиші — Sense.Of.Silence",
+      homeTitle: "Відчуття.Тиші | Sense.Of.Silence",
       songsTitle: "Songs",
       description:
         "Відчуття.Тиші (Sense.Of.Silence) and Zigmund Afraid. Ukrainian rock band formed on September 10, 2004 in Zaporizhzhia. Listen to all songs online.",
@@ -244,7 +244,7 @@ const dictionaries = {
     },
     songsPage: {
       heading: "Songs",
-      subtitle: "Відчуття.Тиші — Sense.Of.Silence",
+      subtitle: "Відчуття.Тиші | Sense.Of.Silence",
       empty: "No songs yet. Run the seed after `npx prisma db push`.",
     },
     songItem: {

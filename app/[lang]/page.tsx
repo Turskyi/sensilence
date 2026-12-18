@@ -81,7 +81,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
                   href="https://play.google.com/store/apps/details?id=com.music.android.sensilence"
                   target="_blank"
                   rel="noreferrer"
-                  aria-label={`${dict.footer.androidApp} — Google Play`}
+                  aria-label={`${dict.footer.androidApp} (Google Play)`}
                   className="inline-flex min-h-11 items-center gap-2 rounded-md border border-white/40 bg-black px-3 py-1.5 text-white transition-colors hover:border-white hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black focus-visible:outline-none"
                 >
                   <svg
@@ -110,7 +110,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
                   href="https://apps.apple.com/ca/app/%D0%B2%D1%96%D0%B4%D1%87%D1%83%D1%82%D1%82%D1%8F-%D1%82%D0%B8%D1%88%D1%96/id6844367315"
                   target="_blank"
                   rel="noreferrer"
-                  aria-label={`${dict.footer.iosApp} — App Store`}
+                  aria-label={`${dict.footer.iosApp} (App Store)`}
                   className="inline-flex min-h-11 items-center gap-2 rounded-md border border-white/40 bg-black px-3 py-1.5 text-white transition-colors hover:border-white hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black focus-visible:outline-none"
                 >
                   <svg
@@ -234,7 +234,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             <div className="group relative aspect-4/3 overflow-hidden rounded-2xl">
               <Image
                 src="/images/band/band-lineup-outside.jpg"
-                alt="Відчуття.Тиші — фото гурту"
+                alt="Відчуття.Тиші - фото гурту"
                 fill
                 sizes="(min-width: 1024px) 50vw, 100vw"
                 className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
