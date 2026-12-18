@@ -11,19 +11,19 @@ const albums = [
     band: "SENSE_OF_SILENCE",
     sortOrder: 0,
     songs: [
-      ["Зима", "https://dl.dropboxusercontent.com/s/rejj8j70vfrqkhx/vidchuttjatishi_zima.mp3?dl=1", "https://dl.dropboxusercontent.com/s/gc2kdydcrt9c9um/logo_black.webp?dl=1", "/audio/karaoke/zima-instrumental.mp3"],
-      ["Noli Respicere", "https://dl.dropboxusercontent.com/s/21fq52yct8doqcs/vidchuttjatishi_noli_respicere.mp3?dl=1", "https://dl.dropboxusercontent.com/s/gc2kdydcrt9c9um/logo_black.webp?dl=1", "/audio/karaoke/noli-respicere-instrumental.mp3"],
-      ["Востаннє", "https://dl.dropboxusercontent.com/s/rkyxorqro17mmpg/vidchuttjatishi_vostann.mp3?dl=1", "https://dl.dropboxusercontent.com/s/gc2kdydcrt9c9um/logo_black.webp?dl=1", "/audio/karaoke/vostannye-instrumental.mp3"],
-      ["Смак Мого Забуття", "https://dl.dropboxusercontent.com/s/qr89gp2hbz625r8/v_dchuttya_tish_smak_mogo_zabuttya.mp3?dl=1", "https://dl.dropboxusercontent.com/s/gc2kdydcrt9c9um/logo_black.webp?dl=1", "/audio/karaoke/smak-mogo-zabuttya-instrumental.mp3"],
-      ["Промені", "https://dl.dropboxusercontent.com/s/km6ghrarkxtmh8d/v_dchuttya_tish_promen.mp3?dl=1", "https://dl.dropboxusercontent.com/s/gc2kdydcrt9c9um/logo_black.webp?dl=1", "/audio/karaoke/promeni-instrumental.mp3"],
-      ["Безодня", "https://dl.dropboxusercontent.com/s/lomxsrjdwwu9nx1/v_dchuttya_tish_bezodnya.mp3?dl=1", "https://dl.dropboxusercontent.com/s/gc2kdydcrt9c9um/logo_black.webp?dl=1", "/audio/karaoke/bezodnya-instrumental.mp3"],
-      ["Не край", "https://dl.dropboxusercontent.com/s/9aotpzh7bih21sz/v_dchuttya_tish_ne_kraj.mp3?dl=1", "https://dl.dropboxusercontent.com/s/gc2kdydcrt9c9um/logo_black.webp?dl=1", "/audio/karaoke/ne-kraj-instrumental.mp3"],
-      ["Знову Страх", "https://dl.dropboxusercontent.com/s/q8fajbsf4mei35s/v_dchuttya_tish_znovu_strah.mp3?dl=1", "https://dl.dropboxusercontent.com/s/gc2kdydcrt9c9um/logo_black.webp?dl=1", "/audio/karaoke/znovu-strakh-instrumental.mp3"],
-      ["Навпіл", "https://dl.dropboxusercontent.com/s/vdks9vbgxpagu3l/vidchuttjatishi_navpil.mp3?dl=1", "https://dl.dropboxusercontent.com/s/gc2kdydcrt9c9um/logo_black.webp?dl=1", "/audio/karaoke/navpil-instrumental.mp3"],
-      ["Зап'ястя", "https://dl.dropboxusercontent.com/s/10z7nl8nrs31cx0/v_dchuttya_tish_zapyastya.mp3?dl=1", "https://dl.dropboxusercontent.com/s/gc2kdydcrt9c9um/logo_black.webp?dl=1", "/audio/karaoke/zapyastya-instrumental.mp3"],
-      ["Падаю", "https://dl.dropboxusercontent.com/s/uwm86lkgg7yhiae/vidchuttjatishi_padaju.mp3?dl=1", "https://dl.dropboxusercontent.com/s/gc2kdydcrt9c9um/logo_black.webp?dl=1", "/audio/karaoke/padayu-instrumental.mp3"],
-      ["Навесні", "https://dl.dropboxusercontent.com/s/ws2eqsqpz0k9c4g/vidchuttjatishi_navesni.mp3?dl=1", "https://dl.dropboxusercontent.com/s/gc2kdydcrt9c9um/logo_black.webp?dl=1", "/audio/karaoke/navesni-instrumental.mp3"],
-      ["Алєся (Пєсняри cover)", "https://dl.dropboxusercontent.com/s/euvixrmvq1mz298/v_dchuttya_tish_alesya.mp3?dl=1", "https://dl.dropboxusercontent.com/s/gc2kdydcrt9c9um/logo_black.webp?dl=1", "/audio/karaoke/alesya-instrumental.mp3"],
+      ["Зима", "https://dl.dropboxusercontent.com/s/rejj8j70vfrqkhx/vidchuttjatishi_zima.mp3?dl=1", "https://dl.dropboxusercontent.com/s/gc2kdydcrt9c9um/logo_black.webp?dl=1", "https://dl.dropboxusercontent.com/scl/fi/euliunjj8jq8yk5m3km6r/zima-instrumental.mp3?rlkey=02qaic58nvwya0qhun396yz7a&st=bza11jfz&raw=1"],
+      ["Noli Respicere", "https://dl.dropboxusercontent.com/s/21fq52yct8doqcs/vidchuttjatishi_noli_respicere.mp3?dl=1", "https://dl.dropboxusercontent.com/s/gc2kdydcrt9c9um/logo_black.webp?dl=1", "https://dl.dropboxusercontent.com/scl/fi/xi2f1gmkomlyc1m59ljsi/noli-respicere-instrumental.mp3?rlkey=8yl477j1lu4g3zt9me4cjv5en&st=n9sf8z3z&raw=1"],
+      ["Востаннє", "https://dl.dropboxusercontent.com/s/rkyxorqro17mmpg/vidchuttjatishi_vostann.mp3?dl=1", "https://dl.dropboxusercontent.com/s/gc2kdydcrt9c9um/logo_black.webp?dl=1", "https://dl.dropboxusercontent.com/scl/fi/u0oz4kos3nxoxq5odlcq5/vostannye-instrumental.mp3?rlkey=2xr504yf58gwmjm61z0gyyl6o&st=flaj43o2&raw=1"],
+      ["Смак Мого Забуття", "https://dl.dropboxusercontent.com/s/qr89gp2hbz625r8/v_dchuttya_tish_smak_mogo_zabuttya.mp3?dl=1", "https://dl.dropboxusercontent.com/s/gc2kdydcrt9c9um/logo_black.webp?dl=1", "https://dl.dropboxusercontent.com/scl/fi/ffprxzqedho8sw4nmykr2/smak-mogo-zabuttya-instrumental.mp3?rlkey=2946jzrgfirei37nm4ziolmv0&st=yb7spjql&raw=1"],
+      ["Промені", "https://dl.dropboxusercontent.com/s/km6ghrarkxtmh8d/v_dchuttya_tish_promen.mp3?dl=1", "https://dl.dropboxusercontent.com/s/gc2kdydcrt9c9um/logo_black.webp?dl=1", "https://dl.dropboxusercontent.com/scl/fi/m1pfhbj5d9sa7cb7hlmb0/promeni-instrumental.mp3?rlkey=2usoa2uch57197gjjxeo337at&st=ssb9krxq&raw=1"],
+      ["Безодня", "https://dl.dropboxusercontent.com/s/lomxsrjdwwu9nx1/v_dchuttya_tish_bezodnya.mp3?dl=1", "https://dl.dropboxusercontent.com/s/gc2kdydcrt9c9um/logo_black.webp?dl=1", "https://dl.dropboxusercontent.com/scl/fi/049jysojnhqdfmfzme004/bezodnya-instrumental.mp3?rlkey=nyx1fsncxnhbok47xv20megxt&st=kp53mwn0&raw=1"],
+      ["Не край", "https://dl.dropboxusercontent.com/s/9aotpzh7bih21sz/v_dchuttya_tish_ne_kraj.mp3?dl=1", "https://dl.dropboxusercontent.com/s/gc2kdydcrt9c9um/logo_black.webp?dl=1", "https://dl.dropboxusercontent.com/scl/fi/4cmmdixmug3wynex4d69y/ne-kraj-instrumental.mp3?rlkey=pqq4ox78e6yjtqkk9k4flrqaj&st=nes1z6d8&raw=1"],
+      ["Знову Страх", "https://dl.dropboxusercontent.com/s/q8fajbsf4mei35s/v_dchuttya_tish_znovu_strah.mp3?dl=1", "https://dl.dropboxusercontent.com/s/gc2kdydcrt9c9um/logo_black.webp?dl=1", "https://dl.dropboxusercontent.com/scl/fi/xaqk1s34gw0t151whfm8s/znovu-strakh-instrumental.mp3?rlkey=ybii7mbqj9p3im5ymzthlhw1i&st=yz3d9hke&raw=1"],
+      ["Навпіл", "https://dl.dropboxusercontent.com/s/vdks9vbgxpagu3l/vidchuttjatishi_navpil.mp3?dl=1", "https://dl.dropboxusercontent.com/s/gc2kdydcrt9c9um/logo_black.webp?dl=1", "https://dl.dropboxusercontent.com/scl/fi/e1dbm0frvjjvxp9nym9u1/navpil-instrumental.mp3?rlkey=x3hou4w3ndhfp6yelul66dtx1&st=v7setw7k&raw=1"],
+      ["Зап'ястя", "https://dl.dropboxusercontent.com/s/10z7nl8nrs31cx0/v_dchuttya_tish_zapyastya.mp3?dl=1", "https://dl.dropboxusercontent.com/s/gc2kdydcrt9c9um/logo_black.webp?dl=1", "https://dl.dropboxusercontent.com/scl/fi/d0w70g2t1gppux6w4rn6t/zapyastya-instrumental.mp3?rlkey=edmmhpg7h50bf2y8g9e7ttyx5&st=vq9a1vdj&raw=1"],
+      ["Падаю", "https://dl.dropboxusercontent.com/s/uwm86lkgg7yhiae/vidchuttjatishi_padaju.mp3?dl=1", "https://dl.dropboxusercontent.com/s/gc2kdydcrt9c9um/logo_black.webp?dl=1", "https://dl.dropboxusercontent.com/scl/fi/4b6p7kol52wz02dja04f0/padayu-instrumental.mp3?rlkey=9li9bix7rdbf3dpimk5eqqm70&st=icr9ojmm&raw=1"],
+      ["Навесні", "https://dl.dropboxusercontent.com/s/ws2eqsqpz0k9c4g/vidchuttjatishi_navesni.mp3?dl=1", "https://dl.dropboxusercontent.com/s/gc2kdydcrt9c9um/logo_black.webp?dl=1", "https://dl.dropboxusercontent.com/scl/fi/xya7924x5ljnubekbdwic/navesni-instrumental.mp3?rlkey=fek34l64hnf1040cicxhqsvsn&st=07aynn81&raw=1"],
+      ["Алєся (Пєсняри cover)", "https://dl.dropboxusercontent.com/s/euvixrmvq1mz298/v_dchuttya_tish_alesya.mp3?dl=1", "https://dl.dropboxusercontent.com/s/gc2kdydcrt9c9um/logo_black.webp?dl=1", "https://dl.dropboxusercontent.com/scl/fi/ijet03emf26g06phafmz7/alesya-instrumental.mp3?rlkey=acxooaut7qsis4xfysb4cl8s8&st=1zuq3o3z&raw=1"],
     ],
   },
   {
@@ -33,11 +33,11 @@ const albums = [
     band: "SENSE_OF_SILENCE",
     sortOrder: 1,
     songs: [
-      ["До Астарти", "https://dl.dropboxusercontent.com/s/efbpgqzlq5thjw5/vdchuttya_tsh_do_astart.mp3?dl=1", "https://dl.dropboxusercontent.com/s/z8teg5p90400o8b/pic_crime_cover.jpg?dl=1", "/audio/karaoke/do-astarty-instrumental.mp3"],
-      ["angelscream", "https://dl.dropboxusercontent.com/s/w7lf917wx95p2sh/v_dchuttya_tish_angelscream.mp3?dl=1", "https://dl.dropboxusercontent.com/s/z8teg5p90400o8b/pic_crime_cover.jpg?dl=1", "/audio/karaoke/angelscream-instrumental.mp3"],
+      ["До Астарти", "https://dl.dropboxusercontent.com/s/efbpgqzlq5thjw5/vdchuttya_tsh_do_astart.mp3?dl=1", "https://dl.dropboxusercontent.com/s/z8teg5p90400o8b/pic_crime_cover.jpg?dl=1", "https://dl.dropboxusercontent.com/scl/fi/p06cbvojhkktl4mpmtvv0/do-astarty-instrumental.mp3?rlkey=isuxhhtlxf4hoab6sdn8pbr49&st=80skbl2q&raw=1"],
+      ["angelscream", "https://dl.dropboxusercontent.com/s/w7lf917wx95p2sh/v_dchuttya_tish_angelscream.mp3?dl=1", "https://dl.dropboxusercontent.com/s/z8teg5p90400o8b/pic_crime_cover.jpg?dl=1", "https://dl.dropboxusercontent.com/scl/fi/xd4qpoo01ruvjpvbslb23/angelscream-instrumental.mp3?rlkey=o0b24e8wl3dntxs1crwytxqd7&st=4d3ftr67&raw=1"],
       ["Зомбі (album version)", "https://dl.dropboxusercontent.com/s/lnd6w3j6ii3hbe5/vdchuttya_tish_zomb.mp3?dl=1", "https://dl.dropboxusercontent.com/s/z8teg5p90400o8b/pic_crime_cover.jpg?dl=1"],
-      ["Не хотів", "https://dl.dropboxusercontent.com/s/iffhhdwy0pe8i61/vdchuttya_tish_ne_khotv.mp3?dl=1", "https://dl.dropboxusercontent.com/s/z8teg5p90400o8b/pic_crime_cover.jpg?dl=1", "/audio/karaoke/ne-khotiv-instrumental.mp3"],
-      ["Злочин", "https://dl.dropboxusercontent.com/s/5n9pkv2zqwt8ezg/vdchuttya_tish_zlochin.mp3?dl=1", "https://dl.dropboxusercontent.com/s/z8teg5p90400o8b/pic_crime_cover.jpg?dl=1", "/audio/karaoke/zlochin-instrumental.mp3"],
+      ["Не хотів", "https://dl.dropboxusercontent.com/s/iffhhdwy0pe8i61/vdchuttya_tish_ne_khotv.mp3?dl=1", "https://dl.dropboxusercontent.com/s/z8teg5p90400o8b/pic_crime_cover.jpg?dl=1", "https://dl.dropboxusercontent.com/scl/fi/0prbgjnwko59noza0d8wh/ne-khotiv-instrumental.mp3?rlkey=u4w6doiebvaaob77gm0g7sm4p&st=jfipxbke&raw=1"],
+      ["Злочин", "https://dl.dropboxusercontent.com/s/5n9pkv2zqwt8ezg/vdchuttya_tish_zlochin.mp3?dl=1", "https://dl.dropboxusercontent.com/s/z8teg5p90400o8b/pic_crime_cover.jpg?dl=1", "https://dl.dropboxusercontent.com/scl/fi/1nwsf0x2y5ycz38i7s8jn/zlochin-instrumental.mp3?rlkey=gmrg7gqgpbui2gn8e4ih2stie&st=sef9zk78&raw=1"],
     ],
   },
   {
@@ -61,9 +61,9 @@ const albums = [
     sortOrder: 3,
     songs: [
       ["Noli Respicere (Culturno rmx)", "https://dl.dropboxusercontent.com/s/858ck6l24awaehp/v_dchuttya_tish_noli_respicere_culturno_rmx_dub_step_ukraine.mp3?dl=1", "https://dl.dropboxusercontent.com/s/luge6ysksfvmj7r/vt_dnb120.webp?dl=1"],
-      ["Відлітай (demo)", "https://dl.dropboxusercontent.com/s/uekwyrwmdlbyxxs/sense_of_silence_fly_away.mp3?dl=1", "https://dl.dropboxusercontent.com/s/zimzody148ljo1d/pic_vt_cover.jpg?dl=1", "/audio/karaoke/vidlitay-demo-instrumental.mp3"],
-      ["шепіт", "https://dl.dropboxusercontent.com/s/2okcrty6yu12onu/sense_of_silence_whisper.mp3?dl=1", "https://dl.dropboxusercontent.com/s/wxjck5v5ilvzest/pic_whisper_cover.jpg?dl=1", "/audio/karaoke/shepit-instrumental.mp3"],
-      ["Число ненависті", "https://dl.dropboxusercontent.com/s/6chfkej0hugac0z/sense_of_silence_hate_number.mp3?dl=1", "https://dl.dropboxusercontent.com/s/v6iqiiuk19p9upj/pic_hate_number_cover.jpg?dl=1", "/audio/karaoke/chyslo-nenavysti-instrumental.mp3"],
+      ["Відлітай (demo)", "https://dl.dropboxusercontent.com/s/uekwyrwmdlbyxxs/sense_of_silence_fly_away.mp3?dl=1", "https://dl.dropboxusercontent.com/s/zimzody148ljo1d/pic_vt_cover.jpg?dl=1", "https://dl.dropboxusercontent.com/scl/fi/azj03sf419a09v9xsuvsm/vidlitay-demo-instrumental.mp3?rlkey=eggzyf9wcnowx6nnyhewqtj7t&st=ik8091ki&raw=1"],
+      ["шепіт", "https://dl.dropboxusercontent.com/s/2okcrty6yu12onu/sense_of_silence_whisper.mp3?dl=1", "https://dl.dropboxusercontent.com/s/wxjck5v5ilvzest/pic_whisper_cover.jpg?dl=1", "https://dl.dropboxusercontent.com/scl/fi/thwy4mowxzabspuvq0l7r/shepit-instrumental.mp3?rlkey=psxp98w2py7hi2x2qwopcbd75&st=pfe0stn4&raw=1"],
+      ["Число ненависті", "https://dl.dropboxusercontent.com/s/6chfkej0hugac0z/sense_of_silence_hate_number.mp3?dl=1", "https://dl.dropboxusercontent.com/s/v6iqiiuk19p9upj/pic_hate_number_cover.jpg?dl=1", "https://dl.dropboxusercontent.com/scl/fi/3ty0w4axhd9dzpek51f26/chyslo-nenavysti-instrumental.mp3?rlkey=kx8u6w1sjymgkrr8lkdqeqtvw&st=fg5kfmpq&raw=1"],
     ],
   },
   {
@@ -73,9 +73,9 @@ const albums = [
     band: "ZIGMUND_AFRAID",
     sortOrder: 4,
     songs: [
-      ["Abroad", "https://dl.dropboxusercontent.com/s/bx0vcz2ph8ntngu/zigmund_afraid_abroad.mp3?dl=1", "https://dl.dropboxusercontent.com/s/66v5kzgi01gcda0/ic_za.webp?dl=1", "/audio/karaoke/abroad-instrumental.mp3"],
+      ["Abroad", "https://dl.dropboxusercontent.com/s/bx0vcz2ph8ntngu/zigmund_afraid_abroad.mp3?dl=1", "https://dl.dropboxusercontent.com/s/66v5kzgi01gcda0/ic_za.webp?dl=1", "https://dl.dropboxusercontent.com/scl/fi/51tz17ijxx1r0mf60qs5y/abroad-instrumental.mp3?rlkey=mpu6pn596p3una7a26ekvie86&st=ft6mb9kx&raw=1"],
       ["Abroad (Retroflex Encoded)", "https://dl.dropboxusercontent.com/s/1a1ie7j56t0bp77/zigmund_afraid_abroad_retroflex_encoded.mp3?dl=1", "https://dl.dropboxusercontent.com/s/luge6ysksfvmj7r/vt_dnb120.webp?dl=1"],
-      ["Pleasure was mine (∞)", "https://dl.dropboxusercontent.com/s/5960o0g06ejai9m/zigmund_afraid_pleasure_was_mine.mp3?dl=1", "https://dl.dropboxusercontent.com/s/2dffvikunch56vs/pwm.webp?dl=1", "/audio/karaoke/pleasure-was-mine-instrumental.mp3"],
+      ["Pleasure was mine (∞)", "https://dl.dropboxusercontent.com/s/5960o0g06ejai9m/zigmund_afraid_pleasure_was_mine.mp3?dl=1", "https://dl.dropboxusercontent.com/s/2dffvikunch56vs/pwm.webp?dl=1", "https://dl.dropboxusercontent.com/scl/fi/50maqv52540uz2xnybesj/pleasure-was-mine-instrumental.mp3?rlkey=j58cycu5yme9amldi7sq7i7wg&st=wnbtclen&raw=1"],
     ],
   },
 ];
@@ -130,14 +130,32 @@ function decodeAndroidResourceText(value) {
 }
 
 async function main() {
-  const xml = await readFile(androidLyricsXmlPath, "utf8");
-  const resources = new Map();
-  for (const [, attributes, value] of xml.matchAll(/<string\b([^>]*)>([\s\S]*?)<\/string>/g)) {
-    const name = attributes.match(/\bname="([^"]+)"/)?.[1];
-    if (name?.startsWith("lyrics_")) {
-      resources.set(name, decodeAndroidResourceText(value));
+  let resources = new Map();
+  try {
+    const xml = await readFile(androidLyricsXmlPath, "utf8");
+    for (const [, attributes, value] of xml.matchAll(/<string\b([^>]*)>([\s\S]*?)<\/string>/g)) {
+      const name = attributes.match(/\bname="([^"]+)"/)?.[1];
+      if (name?.startsWith("lyrics_")) {
+        resources.set(name, decodeAndroidResourceText(value));
+      }
     }
+  } catch {
+    console.warn("Notice: Android lyrics.xml not found; preserving existing lyrics if present.");
   }
+
+  // Preserve lyrics from existing data/songs.json if available
+  let existingLyricsMap = new Map();
+  try {
+    const existingContent = await readFile("data/songs.json", "utf8");
+    const existingData = JSON.parse(existingContent);
+    for (const album of existingData.albums || []) {
+      for (const song of album.songs || []) {
+        if (song.lyrics) {
+          existingLyricsMap.set(`${album.slug}:${song.trackNumber}`, song.lyrics);
+        }
+      }
+    }
+  } catch {}
 
   const outputAlbums = [];
 
@@ -150,7 +168,7 @@ async function main() {
       const mapping = androidSongLyrics.find(
         (l) => l.albumSlug === albumData.slug && l.trackNumber === trackNumber && l.title === title
       );
-      const lyrics = mapping ? (resources.get(mapping.resource) || null) : null;
+      const lyrics = (mapping ? resources.get(mapping.resource) : null) || existingLyricsMap.get(`${albumData.slug}:${trackNumber}`) || null;
 
       songsList.push({
         trackNumber,

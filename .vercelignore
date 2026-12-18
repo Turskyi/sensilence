@@ -1,0 +1,2 @@
+# Ignore heavy local audio files from Vercel deployment artifacts
+public/audio/
