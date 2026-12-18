@@ -1,7 +1,7 @@
 import { buttonVariants } from "@/components/ui/button";
 import OfficialVideos from "@/components/OfficialVideos";
 import PhotoGallery from "@/components/PhotoGallery";
-import { getDictionary, isValidLocale, resolveLocale } from "@/lib/i18n";
+import { getDictionary, isValidLocale, resolveLocale, SITE_URL } from "@/lib/i18n";
 import { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -10,10 +10,32 @@ import { notFound } from "next/navigation";
 export async function generateMetadata({
   params,
 }: PageProps<"/[lang]">): Promise<Metadata> {
-  const { lang } = await params;
-  const dict = getDictionary(resolveLocale(lang));
+  const { lang: rawLang } = await params;
+  const lang = resolveLocale(rawLang);
+  const dict = getDictionary(lang);
+  const isUk = lang === "uk";
+
+  const titleText = isUk
+    ? "Відчуття.Тиші - пісні, тексти та караоке"
+    : dict.meta.homeTitle;
+
   return {
-    title: dict.meta.homeTitle,
+    metadataBase: new URL(SITE_URL),
+    title: isUk ? { absolute: titleText } : titleText,
+    description: dict.meta.description,
+    alternates: {
+      canonical: `${SITE_URL}/${lang}`,
+      languages: {
+        uk: `${SITE_URL}/uk`,
+        en: `${SITE_URL}/en`,
+        "x-default": `${SITE_URL}/uk`,
+      },
+    },
+    openGraph: {
+      title: titleText,
+      description: dict.meta.description,
+      url: `${SITE_URL}/${lang}`,
+    },
   };
 }
 

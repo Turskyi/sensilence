@@ -1,10 +1,12 @@
 import {
+  SITE_URL,
   getDictionary,
   getLocalizedAlbumTitle,
   isValidLocale,
   resolveLocale,
 } from "@/lib/i18n";
 import prisma from "@/lib/prisma";
+import { getAllAlbums, getSongSlug } from "@/lib/songs";
 import { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -13,27 +15,79 @@ import SongItem from "./SongItem";
 export async function generateMetadata({
   params,
 }: PageProps<"/[lang]/songs">): Promise<Metadata> {
-  const { lang } = await params;
-  const dict = getDictionary(resolveLocale(lang));
+  const { lang: rawLang } = await params;
+  const lang = resolveLocale(rawLang);
+  const dict = getDictionary(lang);
+
   return {
+    metadataBase: new URL(SITE_URL),
     title: dict.meta.songsTitle,
+    description: dict.meta.description,
+    alternates: {
+      canonical: `${SITE_URL}/${lang}/songs`,
+      languages: {
+        uk: `${SITE_URL}/uk/songs`,
+        en: `${SITE_URL}/en/songs`,
+        "x-default": `${SITE_URL}/uk/songs`,
+      },
+    },
+    openGraph: {
+      title: `${dict.meta.songsTitle} | ${dict.meta.siteName}`,
+      description: dict.meta.description,
+      url: `${SITE_URL}/${lang}/songs`,
+    },
   };
 }
 
+const STATIC_DATE = new Date("2026-12-18T00:00:00.000Z");
+
 async function getAlbums() {
   "use cache";
-  return prisma.album.findMany({
-    orderBy: {
-      sortOrder: "asc",
-    },
-    include: {
-      songs: {
-        orderBy: {
-          trackNumber: "asc",
+  try {
+    const dbAlbums = await prisma.album.findMany({
+      orderBy: {
+        sortOrder: "asc",
+      },
+      include: {
+        songs: {
+          orderBy: {
+            trackNumber: "asc",
+          },
         },
       },
-    },
-  });
+    });
+    if (dbAlbums && dbAlbums.length > 0) {
+      return dbAlbums;
+    }
+  } catch {
+    // Fallback to static JSON source if database query fails or is empty
+  }
+
+  return getAllAlbums().map((album) => ({
+    id: album.slug,
+    slug: album.slug,
+    category: album.category as any,
+    title: album.title,
+    band: album.band as any,
+    coverUrl: album.coverUrl,
+    description: null,
+    sortOrder: album.sortOrder,
+    createdAt: STATIC_DATE,
+    updatedAt: STATIC_DATE,
+    songs: album.songs.map((song) => ({
+      id: getSongSlug(song.title),
+      title: song.title,
+      trackNumber: song.trackNumber,
+      coverUrl: song.coverUrl ?? album.coverUrl,
+      audioUrl: song.audioUrl,
+      karaokeAudioUrl: song.karaokeAudioUrl,
+      lyrics: song.lyrics,
+      band: album.band as any,
+      albumId: album.slug,
+      createdAt: STATIC_DATE,
+      updatedAt: STATIC_DATE,
+    })),
+  }));
 }
 
 export default async function Page({ params }: PageProps<"/[lang]/songs">) {
@@ -47,13 +101,12 @@ export default async function Page({ params }: PageProps<"/[lang]/songs">) {
 
   return (
     <main className="mx-auto w-full max-w-7xl space-y-6 px-3 py-6">
-      <div
-        className="relative isolate h-[200px] w-full overflow-hidden rounded-2xl bg-black sm:h-[280px]"
-      >
+      <div className="relative isolate h-[200px] w-full overflow-hidden rounded-2xl bg-black sm:h-[280px]">
         <Image
           src="/images/band/keys-hands-bw.jpg"
           alt=""
           fill
+          priority
           sizes="(min-width: 1280px) 1280px, 100vw"
           className="object-cover"
           style={{ objectPosition: "center 40%" }}

@@ -4,6 +4,7 @@ import { Toaster } from "@/components/ui/sonner";
 import Navbar from "./(main)/Navbar";
 import {
   LOCALES,
+  SITE_URL,
   getDictionary,
   isValidLocale,
   resolveLocale,
@@ -35,12 +36,7 @@ export async function generateMetadata({
   const dict = getDictionary(lang);
 
   return {
-    metadataBase: new URL(
-      process.env.NEXT_PUBLIC_SITE_URL ||
-        (process.env.VERCEL_URL
-          ? `https://${process.env.VERCEL_URL}`
-          : "http://localhost:3000"),
-    ),
+    metadataBase: new URL(SITE_URL),
     title: {
       template: dict.meta.titleTemplate,
       default: dict.meta.siteName,
@@ -95,6 +91,34 @@ export default async function RootLayout({
     notFound();
   }
 
+  const musicGroupLd = {
+    "@context": "https://schema.org",
+    "@type": "MusicGroup",
+    name: "Відчуття.Тиші",
+    alternateName: [
+      "Відчуття Тиші",
+      "Sense.Of.Silence",
+      "Zigmund Afraid",
+    ],
+    genre: ["Rock", "Post-Punk", "Alternative Rock"],
+    foundingDate: "2004-09-10",
+    foundingLocation: {
+      "@type": "Place",
+      name: "Zaporizhzhia, Ukraine",
+    },
+    url: SITE_URL,
+    sameAs: [
+      "https://uk.wikipedia.org/wiki/%D0%92%D1%96%D0%B4%D1%87%D1%83%D1%82%D1%82%D1%8F.%D0%A2%D0%B8%D1%88%D1%96",
+      "https://sensilence.bandcamp.com",
+      "https://www.facebook.com/sensilence",
+      "https://www.facebook.com/groups/senseofsilence",
+      "https://www.instagram.com/sensilence/",
+      "https://play.google.com/store/apps/details?id=com.music.android.sensilence",
+      "https://apps.apple.com/ca/app/%D0%B2%D1%96%D0%B4%D1%87%D1%83%D1%82%D1%82%D1%8F-%D1%82%D0%B8%D1%88%D1%96/id6844367315",
+      "https://github.com/Turskyi/sensilence",
+    ],
+  };
+
   return (
     <html
       lang={lang}
@@ -106,29 +130,7 @@ export default async function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "MusicGroup",
-              "name": "Відчуття.Тиші",
-              "alternateName": [
-                "Відчуття Тиші",
-                "Sense.Of.Silence",
-                "Zigmund Afraid",
-              ],
-              "genre": ["Rock", "Post-Punk", "Alternative Rock"],
-              "foundingDate": "2004-09-10",
-              "foundingLocation": {
-                "@type": "Place",
-                "name": "Zaporizhzhia, Ukraine",
-              },
-              "url": "https://sensilence.turskyi.com",
-              "sameAs": [
-                "https://uk.wikipedia.org/wiki/Відчуття.Тиші",
-                "https://github.com/Turskyi/sensilence",
-                "https://www.facebook.com/sensilence",
-                "https://www.instagram.com/sensilence/",
-              ],
-            }),
+            __html: JSON.stringify(musicGroupLd),
           }}
         />
       </head>

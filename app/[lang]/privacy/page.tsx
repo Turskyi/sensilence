@@ -1,4 +1,5 @@
 import {
+  SITE_URL,
   getDictionary,
   isValidLocale,
   resolveLocale,
@@ -14,8 +15,22 @@ export async function generateMetadata({
   const dict = getDictionary(lang);
 
   return {
+    metadataBase: new URL(SITE_URL),
     title: dict.privacy.title,
     description: dict.privacy.intro,
+    alternates: {
+      canonical: `${SITE_URL}/${lang}/privacy`,
+      languages: {
+        uk: `${SITE_URL}/uk/privacy`,
+        en: `${SITE_URL}/en/privacy`,
+        "x-default": `${SITE_URL}/uk/privacy`,
+      },
+    },
+    openGraph: {
+      title: `${dict.privacy.title} | ${dict.meta.siteName}`,
+      description: dict.privacy.intro,
+      url: `${SITE_URL}/${lang}/privacy`,
+    },
   };
 }
 

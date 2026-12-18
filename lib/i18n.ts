@@ -11,7 +11,8 @@ export const PRIVACY_LAST_UPDATED = {
   en: "December 2026",
 } as const;
 
-export const SITE_URL = "https://sensilence.vercel.app";
+export const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL || "https://vidchuttiatyshi.com";
 
 export function isValidLocale(
   value: string | undefined | null,
@@ -84,10 +85,10 @@ const dictionaries = {
     meta: {
       siteName: "Відчуття.Тиші",
       titleTemplate: "%s | Відчуття.Тиші",
-      homeTitle: "Відчуття.Тиші | Sense.Of.Silence",
+      homeTitle: "Відчуття.Тиші - пісні, тексти та караоке",
       songsTitle: "Пісні",
       description:
-        "«Відчуття.Тиші» (Sense.Of.Silence) та Zigmund Afraid. Український рок-гурт, створений 10 вересня 2004 року в Запоріжжі. Слухайте всі пісні онлайн.",
+        "«Відчуття.Тиші» (Sense.Of.Silence) та Zigmund Afraid. Український рок-гурт, створений 10 вересня 2004 року в Запоріжжі. Слухайте всі пісні, тексти та караоке онлайн.",
       ogLocale: "uk_UA",
       ogAlt: "Відчуття.Тиші наживо",
     },

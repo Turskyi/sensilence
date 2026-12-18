@@ -16,8 +16,10 @@ import {
   X,
 } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
+import { getSongSlug } from "@/lib/songs";
 
 type SongItemProps = {
   song: Song;
@@ -184,30 +186,47 @@ export default function SongItem({ song, lang }: SongItemProps) {
   const hasZombiLyricsImage =
     song.title === "Зомбі" || song.title === "Зомбі (instrumental)";
   const videoUrl = getVideoUrl(song.title, song.band);
+  const songSlug = getSongSlug(song.title);
 
   return (
     <div className="group relative space-y-2.5 rounded-lg border p-3">
       {song.coverUrl ? (
-        <Image
-          src={song.coverUrl}
-          alt={displayTitle}
-          width={400}
-          height={400}
-          className="aspect-square w-full rounded-md object-cover"
-        />
+        <Link
+          href={`/${lang}/songs/${songSlug}`}
+          className="block overflow-hidden rounded-md"
+        >
+          <Image
+            src={song.coverUrl}
+            alt={displayTitle}
+            width={400}
+            height={400}
+            priority={song.trackNumber === 1}
+            className="aspect-square w-full rounded-md object-cover transition-transform duration-300 group-hover:scale-105"
+          />
+        </Link>
       ) : (
-        <div className="bg-muted flex aspect-square w-full items-center justify-center rounded-md text-4xl font-bold">
-          {song.trackNumber}
-        </div>
+        <Link
+          href={`/${lang}/songs/${songSlug}`}
+          className="block rounded-md"
+        >
+          <div className="bg-muted flex aspect-square w-full items-center justify-center rounded-md text-4xl font-bold">
+            {song.trackNumber}
+          </div>
+        </Link>
       )}
 
       <div className="space-y-1">
         <div className="flex items-center justify-between gap-1">
-          <p className="leading-tight font-medium">{displayTitle}</p>
+          <Link
+            href={`/${lang}/songs/${songSlug}`}
+            className="leading-tight font-medium hover:underline focus-visible:outline-none"
+          >
+            {displayTitle}
+          </Link>
           {song.karaokeAudioUrl && (
             <span
               title={dict.songItem.karaokeAvailableTitle}
-              className="bg-primary/10 text-primary flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-semibold"
+              className="bg-primary/10 text-primary flex items-center gap-1 shrink-0 rounded-full px-2 py-0.5 text-xs font-semibold"
             >
               <Mic className="size-3" /> {dict.songItem.karaokeBadge}
             </span>
