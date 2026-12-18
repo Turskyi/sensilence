@@ -1,0 +1,32 @@
+{
+  "spellright.language": ["en"],
+  "spellright.documentTypes": [
+    "markdown",
+    "latex",
+    "plaintext",
+    "tailwindcss",
+    "jsonc",
+    "typescriptreact",
+    "Log",
+    "javascript"
+  ],
+  "spellright.parserByClass": {
+    "tailwindcss": {
+      "parser": "code"
+    },
+    "Log": {
+      "parser": "plain"
+    }
+  },
+  "editor.formatOnSave": true,
+  "prettier.singleQuote": true,
+  "editor.wordWrap": "wordWrapColumn",
+  "editor.wordWrapColumn": 80,
+  "prettier.printWidth": 80,
+  "editor.rulers": [80],
+  "prettier.trailingComma": "all",
+
+  "[javascript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  }
+}

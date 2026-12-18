@@ -24,7 +24,6 @@
 
 # IDEs and Editors
 .idea/
-.vscode/
 *.swp
 *.swo
 *~

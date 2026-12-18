@@ -1,7 +1,12 @@
 import { buttonVariants } from "@/components/ui/button";
 import OfficialVideos from "@/components/OfficialVideos";
 import PhotoGallery from "@/components/PhotoGallery";
-import { getDictionary, isValidLocale, resolveLocale, SITE_URL } from "@/lib/i18n";
+import {
+  getDictionary,
+  isValidLocale,
+  resolveLocale,
+  SITE_URL,
+} from "@/lib/i18n";
 import { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -51,7 +56,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
     <main className="flex flex-col bg-black text-white">
       <section
         aria-labelledby="home-title"
-        className="order-1 relative h-[200svh] lg:order-1"
+        className="relative order-1 h-[200svh] lg:order-1"
       >
         <div
           className="sticky top-0 z-0 flex h-[80svh] items-end overflow-hidden bg-cover bg-center px-5 py-16 sm:items-center sm:px-8 lg:h-svh"
@@ -160,9 +165,9 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       <section
         id="photos"
         aria-labelledby="photos-title"
-        className="order-3 relative h-[240svh] scroll-mt-24 bg-black lg:order-2 lg:relative lg:z-20 lg:h-auto lg:min-h-svh lg:mt-[-100svh] lg:scroll-mt-24 lg:bg-black"
+        className="relative order-3 h-[240svh] scroll-mt-24 bg-black lg:relative lg:z-20 lg:order-2 lg:mt-[-100svh] lg:h-auto lg:min-h-svh lg:scroll-mt-24 lg:bg-black"
       >
-        <div className="sticky top-0 z-0 flex h-svh flex-col items-center justify-start overflow-y-auto overflow-x-hidden bg-black px-4 pt-3 pb-12 sm:px-8 sm:pt-6 sm:pb-16 lg:static lg:z-auto lg:flex lg:h-auto lg:overflow-visible lg:bg-transparent lg:px-8 lg:pt-16 lg:pb-24">
+        <div className="sticky top-0 z-0 flex h-svh flex-col items-center justify-start overflow-x-hidden overflow-y-auto bg-black px-4 pt-3 pb-12 sm:px-8 sm:pt-6 sm:pb-16 lg:static lg:z-auto lg:flex lg:h-auto lg:overflow-visible lg:bg-transparent lg:px-8 lg:pt-16 lg:pb-24">
           <PhotoGallery lang={lang} title={dict.nav.photos} />
         </div>
       </section>
@@ -170,7 +175,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       <section
         id="about"
         aria-labelledby="about-title"
-        className="order-2 relative z-10 mt-[-120svh] scroll-mt-24 bg-black px-5 py-20 sm:px-8 lg:order-3 lg:relative lg:z-10 lg:h-[200svh] lg:mt-0 lg:scroll-mt-24 lg:bg-black lg:p-0"
+        className="relative z-10 order-2 mt-[-120svh] scroll-mt-24 bg-black px-5 py-20 sm:px-8 lg:relative lg:z-10 lg:order-3 lg:mt-0 lg:h-[200svh] lg:scroll-mt-24 lg:bg-black lg:p-0"
       >
         <div className="lg:sticky lg:top-0 lg:z-10 lg:flex lg:h-svh lg:items-center lg:justify-center lg:bg-black lg:px-8 lg:py-0">
           <div className="mx-auto grid w-full max-w-7xl items-center gap-10 rounded-3xl border border-white/10 bg-white/3 p-5 sm:p-8 lg:grid-cols-2 lg:gap-16 lg:p-12">
@@ -212,15 +217,16 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
                   ) : (
                     <>
                       <p>
-                        Vocalist Yevhen Dovhyi formed the band with drummer Dmytro
-                        Sandulenko and guitarist Semen Barabanov. After several
-                        meetings to discuss working together, they held their
-                        first rehearsal on September 10, 2004.
+                        Vocalist Yevhen Dovhyi formed the band with drummer
+                        Dmytro Sandulenko and guitarist Semen Barabanov. After
+                        several meetings to discuss working together, they held
+                        their first rehearsal on September 10, 2004.
                       </p>
                       <p>
-                        The article describes a mix of indie-rock ballads and
-                        alternative rock with progressive experimentation, where
-                        lyrical writing contrasts with a louder, heavier sound.
+                        Their music moves between indie-rock ballads and
+                        alternative rock, with progressive touches and lyrics
+                        that stay quiet and personal even when the sound gets
+                        loud and heavy.
                       </p>
                     </>
                   )}
@@ -228,7 +234,11 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
               </details>
               <div className="flex flex-wrap gap-3">
                 <Link
-                  href="https://uk.wikipedia.org/wiki/Відчуття.Тиші"
+                  href={
+                    lang === "uk"
+                      ? "https://uk.wikipedia.org/wiki/Відчуття.Тиші"
+                      : "https://en.wikipedia.org/wiki/User:Turskyi/Vidchuttia.Tyshi"
+                  }
                   target="_blank"
                   rel="noreferrer"
                   className={buttonVariants({ variant: "outline" })}
@@ -271,12 +281,28 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       <section
         id="contacts"
         aria-labelledby="contacts-title"
-        className="order-5 relative z-10 scroll-mt-24 border-t border-white/10 bg-black px-5 py-12 sm:px-8 lg:order-5 lg:relative lg:z-20 lg:py-16"
+        className="relative z-10 order-5 scroll-mt-24 border-t border-white/10 bg-black px-5 py-12 sm:px-8 lg:relative lg:z-20 lg:order-5 lg:py-16"
       >
         <div className="mx-auto w-full max-w-7xl space-y-6">
           <h2 id="contacts-title" className="text-3xl font-bold sm:text-4xl">
             {dict.nav.contact}
           </h2>
+          <div className="flex flex-col gap-3 text-base text-white/80">
+            <Link
+              href="https://sensilence.com"
+              target="_blank"
+              rel="noopener"
+              className="w-fit text-white/80 transition-colors hover:text-white"
+            >
+              {dict.home.officialWebsite} (sensilence.com)
+            </Link>
+            <Link
+              href="https://vidchuttiatyshi.com"
+              className="w-fit text-white/80 transition-colors hover:text-white"
+            >
+              {dict.home.lyricsArchive} (vidchuttiatyshi.com)
+            </Link>
+          </div>
           <footer className="border-t border-white/10 pt-6">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <p className="text-sm text-white/65">© 2026 «Відчуття.Тиші»</p>

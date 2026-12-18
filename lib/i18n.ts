@@ -142,6 +142,8 @@ const dictionaries = {
       subtitle: "Український гурт із Запоріжжя. Пісні, тексти та караоке.",
       listenCta: "Слухати пісні",
       officialVideos: "Кліпи",
+      officialWebsite: "Офіційний сайт гурту",
+      lyricsArchive: "Тексти пісень і караоке",
     },
     songsPage: {
       heading: "Пісні",
@@ -242,6 +244,8 @@ const dictionaries = {
       subtitle: "Ukrainian band from Zaporizhzhia. Songs, lyrics and karaoke.",
       listenCta: "Listen to songs",
       officialVideos: "Videos",
+      officialWebsite: "Official band website",
+      lyricsArchive: "Lyrics and karaoke archive",
     },
     songsPage: {
       heading: "Songs",

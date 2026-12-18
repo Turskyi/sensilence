@@ -6,6 +6,7 @@ import {
   resolveLocale,
 } from "@/lib/i18n";
 import prisma from "@/lib/prisma";
+import type { AlbumCategory, Band } from "@prisma/client";
 import { getAllAlbums, getSongSlug } from "@/lib/songs";
 import { Metadata } from "next";
 import Image from "next/image";
@@ -66,9 +67,9 @@ async function getAlbums() {
   return getAllAlbums().map((album) => ({
     id: album.slug,
     slug: album.slug,
-    category: album.category as any,
+    category: album.category as AlbumCategory,
     title: album.title,
-    band: album.band as any,
+    band: album.band as Band,
     coverUrl: album.coverUrl,
     description: null,
     sortOrder: album.sortOrder,
@@ -82,7 +83,7 @@ async function getAlbums() {
       audioUrl: song.audioUrl,
       karaokeAudioUrl: song.karaokeAudioUrl,
       lyrics: song.lyrics,
-      band: album.band as any,
+      band: album.band as Band,
       albumId: album.slug,
       createdAt: STATIC_DATE,
       updatedAt: STATIC_DATE,
@@ -101,7 +102,7 @@ export default async function Page({ params }: PageProps<"/[lang]/songs">) {
 
   return (
     <main className="mx-auto w-full max-w-7xl space-y-6 px-3 py-6">
-      <div className="relative isolate h-[200px] w-full overflow-hidden rounded-2xl bg-black sm:h-[280px]">
+      <div className="relative isolate h-50 w-full overflow-hidden rounded-2xl bg-black sm:h-70">
         <Image
           src="/images/band/keys-hands-bw.jpg"
           alt=""
