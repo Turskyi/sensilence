@@ -144,6 +144,7 @@ const dictionaries = {
       officialVideos: "Кліпи",
       officialWebsite: "Офіційний сайт гурту",
       lyricsArchive: "Тексти пісень і караоке",
+      zigmundWebsite: "Офіційний сайт гурту Zigmund Afraid",
     },
     songsPage: {
       heading: "Пісні",
@@ -246,6 +247,7 @@ const dictionaries = {
       officialVideos: "Videos",
       officialWebsite: "Official band website",
       lyricsArchive: "Lyrics and karaoke archive",
+      zigmundWebsite: "Zigmund Afraid official band website",
     },
     songsPage: {
       heading: "Songs",

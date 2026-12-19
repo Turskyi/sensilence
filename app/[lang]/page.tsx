@@ -302,6 +302,14 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             >
               {dict.home.lyricsArchive} (vidchuttiatyshi.com)
             </Link>
+            <Link
+              href="https://zigmundafraid.com"
+              target="_blank"
+              rel="noopener"
+              className="w-fit text-white/80 transition-colors hover:text-white"
+            >
+              {dict.home.zigmundWebsite} (zigmundafraid.com)
+            </Link>
           </div>
           <footer className="border-t border-white/10 pt-6">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
