@@ -1,0 +1,15 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls",
+      "delegate_permission/common.get_login_creds"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.music.android.sensilence",
+      "sha256_cert_fingerprints": [
+        "CA:18:EE:1D:37:C0:A1:36:D5:C9:BD:2E:DB:F7:B9:97:D3:5C:53:51:33:10:31:69:05:10:28:EC:57:C1:AF:F1"
+      ]
+    }
+  }
+]
